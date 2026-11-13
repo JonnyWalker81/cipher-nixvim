@@ -12,15 +12,38 @@
   plugins = {
     avante = {
       enable = true;
-      package = pkgs.vimPlugins.avante-nvim.overrideAttrs {
-        # patches = [
-        #   # Patch blink support
-        #   (pkgs.fetchpatch {
-        #     url = "https://github.com/doodleEsc/avante.nvim/commit/a5438d0f16208b7ae9e97ae354bed5ec16b4f9ed.patch";
-        #     hash = "sha256-KyfO9dE27yMXOQhpit7jmzkvnfM7b5kr2Acoh011lXA=";
-        #   })
-        # ];
-      };
+      # nixpkgs' cargo setup hook now forces system aws-lc/oniguruma, which
+      # avante-nvim-lib only depends on from NixOS/nixpkgs@e952088063. The
+      # rebuild below is a no-op once nixos-unstable has it; delete it then.
+      package =
+        let
+          avante = pkgs.vimPlugins.avante-nvim;
+          avante-lib = avante.avante-nvim-lib.overrideAttrs (prev: {
+            buildInputs = prev.buildInputs ++ [ pkgs.aws-lc pkgs.oniguruma ];
+          });
+          ext = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
+        in
+        avante.overrideAttrs (
+          lib.optionalAttrs (!(lib.elem "oniguruma" (map lib.getName avante.avante-nvim-lib.buildInputs))) {
+            postInstall = ''
+              mkdir -p $out/lua
+              for m in repo_map templates tokenizers html2md; do
+                cp ${avante-lib}/lib/libavante_$m${ext} $out/lua/avante_$m${ext}
+              done
+              install -D contrib/avante $out/bin/avante
+            '';
+            passthru = avante.passthru // { avante-nvim-lib = avante-lib; };
+          }
+          // {
+            # patches = [
+            #   # Patch blink support
+            #   (pkgs.fetchpatch {
+            #     url = "https://github.com/doodleEsc/avante.nvim/commit/a5438d0f16208b7ae9e97ae354bed5ec16b4f9ed.patch";
+            #     hash = "sha256-KyfO9dE27yMXOQhpit7jmzkvnfM7b5kr2Acoh011lXA=";
+            #   })
+            # ];
+          }
+        );
       
       lazyLoad = {
         enable = lib.mkDefault true;
