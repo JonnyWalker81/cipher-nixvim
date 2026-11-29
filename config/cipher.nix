@@ -5,6 +5,10 @@ let
     "format"
     "lsp"
     "lint"
+    "mini"
+    "cmp"
+    "lualine"
+    "treesitter"
   ];
 
   fn = args: body: lib.nixvim.mkRaw "function(${args}) ${body} end";

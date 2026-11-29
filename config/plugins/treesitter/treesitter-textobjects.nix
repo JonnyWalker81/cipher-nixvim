@@ -1,54 +1,50 @@
+{ lib, ... }:
+let
+  inherit (lib.nixvim) mkRaw toLuaObject;
+
+  move = {
+    enable = true;
+    set_jumps = true;
+    keys = {
+      goto_next_start = {
+        "]f" = "@function.outer";
+        "]c" = "@class.outer";
+        "]a" = "@parameter.inner";
+      };
+      goto_next_end = {
+        "]F" = "@function.outer";
+        "]C" = "@class.outer";
+        "]A" = "@parameter.inner";
+      };
+      goto_previous_start = {
+        "[f" = "@function.outer";
+        "[c" = "@class.outer";
+        "[a" = "@parameter.inner";
+      };
+      goto_previous_end = {
+        "[F" = "@function.outer";
+        "[C" = "@class.outer";
+        "[A" = "@parameter.inner";
+      };
+    };
+  };
+in
 {
-  # Disabled: nvim-treesitter-textobjects is incompatible with nvim-treesitter 1.0+
-  # It uses the old nvim-treesitter.configs API which no longer exists
-  # plugins.treesitter-textobjects = {
-  #   enable = true;
-  #   settings = {
-  #     select = {
-  #       enable = true;
-  #       lookahead = true;
-  #       keymaps = {
-  #         "aa" = "@parameter.outer";
-  #         "ia" = "@parameter.inner";
-  #         "af" = "@function.outer";
-  #         "if" = "@function.inner";
-  #         "ac" = "@class.outer";
-  #         "ic" = "@class.inner";
-  #         "ii" = "@conditional.inner";
-  #         "ai" = "@conditional.outer";
-  #         "il" = "@loop.inner";
-  #         "al" = "@loop.outer";
-  #         "at" = "@comment.outer";
-  #       };
-  #     };
-  #     move = {
-  #       enable = true;
-  #       goto_next_start = {
-  #         "]m" = "@function.outer";
-  #         "]]" = "@class.outer";
-  #       };
-  #       goto_next_end = {
-  #         "]M" = "@function.outer";
-  #         "][" = "@class.outer";
-  #       };
-  #       goto_previous_start = {
-  #         "[m" = "@function.outer";
-  #         "[[" = "@class.outer";
-  #       };
-  #       goto_previous_end = {
-  #         "[M" = "@function.outer";
-  #         "[]" = "@class.outer";
-  #       };
-  #     };
-  #     swap = {
-  #       enable = true;
-  #       swap_next = {
-  #         "<leader>a" = "@parameters.inner";
-  #       };
-  #       swap_previous = {
-  #         "<leader>A" = "@parameter.outer";
-  #       };
-  #     };
-  #   };
-  # };
+  # The plugin also ships the textobjects queries that mini.ai's treesitter
+  # specs read.
+  plugins.treesitter-textobjects.enable = true;
+
+  extraConfigLua = ''
+    require("cipher.treesitter").setup(${toLuaObject { inherit move; }})
+  '';
+
+  autoGroups.cipher_treesitter_textobjects.clear = true;
+
+  autoCmd = [
+    {
+      group = "cipher_treesitter_textobjects";
+      event = "FileType";
+      callback = mkRaw ''function(event) require("cipher.treesitter").attach(event.buf) end'';
+    }
+  ];
 }

@@ -11,6 +11,6 @@ in
   keymaps = [
     (map "n" "<leader>." (fn "Snacks.scratch()") { desc = "Toggle Scratch Buffer"; })
     (map "n" "<leader>S" (fn "Snacks.scratch.select()") { desc = "Select Scratch Buffer"; })
-    (map "n" "<leader>sr" "<cmd>w | term go run %<cr>" { desc = "Run Go file in a terminal"; })
+    (map "n" "<leader>dps" (fn "Snacks.profiler.scratch()") { desc = "Profiler Scratch Buffer"; })
   ];
 }

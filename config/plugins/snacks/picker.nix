@@ -68,6 +68,14 @@ let
     (map "n" "<leader>uC" (picker "colorschemes") { desc = "Colorschemes"; })
   ];
 
+  inputKey = action: {
+    __unkeyed-1 = action;
+    mode = [
+      "n"
+      "i"
+    ];
+  };
+
   own = [
     (map "n" "<leader>fO" (picker "smart") { desc = "Find Smart (Frecency)"; })
     (map "n" "<leader>fS" (pickerWith "spelling" ''{ layout = { preset = "select" } }'') {
@@ -106,21 +114,48 @@ in
       frecency = true;
     };
 
-    win.input.keys."<a-c>" = {
-      __unkeyed-1 = "toggle_cwd";
-      mode = [
-        "n"
-        "i"
-      ];
+    win.input.keys = {
+      "<a-c>" = inputKey "toggle_cwd";
+      "<a-t>" = inputKey "trouble_open";
+      "<a-s>" = inputKey "flash";
+      s.__unkeyed-1 = "flash";
     };
-    actions.toggle_cwd.__raw = ''
-      function(p)
-        local root = require("cipher.root").get({ buf = p.input.filter.current_buf })
-        local cwd = vim.fs.normalize(vim.uv.cwd() or ".")
-        p:set_cwd(p:cwd() == root and cwd or root)
-        p:find()
-      end
-    '';
+
+    actions = {
+      toggle_cwd.__raw = ''
+        function(p)
+          local root = require("cipher.root").get({ buf = p.input.filter.current_buf })
+          local cwd = vim.fs.normalize(vim.uv.cwd() or ".")
+          p:set_cwd(p:cwd() == root and cwd or root)
+          p:find()
+        end
+      '';
+      trouble_open.__raw = ''
+        function(...)
+          return require("trouble.sources.snacks").actions.trouble_open.action(...)
+        end
+      '';
+      flash.__raw = ''
+        function(picker)
+          require("flash").jump({
+            pattern = "^",
+            label = { after = { 0, 0 } },
+            search = {
+              mode = "search",
+              exclude = {
+                function(win)
+                  return vim.bo[vim.api.nvim_win_get_buf(win)].filetype ~= "snacks_picker_list"
+                end,
+              },
+            },
+            action = function(match)
+              local idx = picker.list:row2idx(match.pos[1])
+              picker.list:_move(idx, true, true)
+            end,
+          })
+        end
+      '';
+    };
   };
 
   keymaps = lazyvim ++ own;

@@ -1,12 +1,24 @@
+{ keymap, lib, ... }:
+let
+  inherit (keymap) map fn;
+  inherit (lib.nixvim) mkRaw;
+
+  spec = lhs: attrs: { __unkeyed-1 = lhs; mode = [ "n" "x" ]; } // attrs;
+  group = lhs: name: spec lhs { group = name; };
+
+  expand = kind: mkRaw ''function() return require("which-key.extras").expand.${kind}() end'';
+in
 {
   plugins.which-key = {
     enable = true;
 
     settings = {
+      preset = "helix";
+
       icons = {
         breadcrumb = "»";
         group = "+";
-        separator = ""; # ➜
+        separator = "";
       };
       win = {
         border = "rounded";
@@ -17,61 +29,35 @@
       };
 
       spec = [
-        # General Mappings
-        {
-          __unkeyed-1 = "<leader>c";
-          mode = [
-            "n"
-            "v"
-          ];
-          group = "Code";
-        }
-
-        {
-          __unkeyed-1 = "<leader>f";
-          mode = "n";
-          group = "Find";
-        }
-
-        {
-          __unkeyed-1 = "<leader>g";
-          mode = [
-            "n"
-            "v"
-          ];
-          group = "Git";
-        }
-
-        {
-          __unkeyed-1 = "<leader>q";
-          mode = "n";
-          group = "Quit/Session";
-        }
-
-        {
-          __unkeyed-1 = "<leader>s";
-          mode = "n";
-          group = "Search";
-        }
-
-        {
-          __unkeyed-1 = "<leader>u";
-          mode = "n";
-          group = "UI/UX";
-        }
-
-        {
-          __unkeyed-1 = "<leader>w";
-          mode = "n";
-          group = "Windows";
-        }
-
-        {
-          __unkeyed-1 = "<leader>b";
-          mode = "n";
-          group = "Buffers";
-        }
+        (group "<leader><tab>" "tabs")
+        (group "<leader>c" "code")
+        (group "<leader>d" "debug")
+        (group "<leader>dp" "profiler")
+        (group "<leader>f" "file/find")
+        (group "<leader>g" "git")
+        (group "<leader>gh" "hunks")
+        (group "<leader>q" "quit/session")
+        (group "<leader>s" "search")
+        (group "<leader>u" "ui")
+        (group "<leader>x" "diagnostics/quickfix")
+        (group "[" "prev")
+        (group "]" "next")
+        (group "g" "goto")
+        (group "gs" "surround")
+        (group "z" "fold")
+        (spec "<leader>b" { group = "buffer"; expand = expand "buf"; })
+        (spec "<leader>w" { group = "windows"; proxy = "<c-w>"; expand = expand "win"; })
+        (spec "gx" { desc = "Open with system app"; })
       ];
     };
   };
+
+  keymaps = [
+    (map "n" "<leader>?" (fn ''require("which-key").show({ global = false })'') {
+      desc = "Buffer Keymaps (which-key)";
+    })
+    (map "n" "<c-w><space>" (fn ''require("which-key").show({ keys = "<c-w>", loop = true })'') {
+      desc = "Window Hydra Mode (which-key)";
+    })
+  ];
 }

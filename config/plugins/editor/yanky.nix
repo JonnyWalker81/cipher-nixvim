@@ -1,136 +1,50 @@
-{ config, lib, ... }:
+{ lib, ... }:
+let
+  key = modes: lhs: rhs: desc: {
+    __unkeyed-1 = lhs;
+    __unkeyed-2 = rhs;
+    mode = modes;
+    inherit desc;
+  };
+
+  both = key [ "n" "x" ];
+  normal = key [ "n" ];
+in
 {
   plugins = {
     sqlite-lua.enable = true;
-    
+
     yanky = {
       enable = true;
 
-      lazyLoad = {
-        settings = {
-          keys = lib.mkIf config.plugins.lz-n.enable [
-            {
-              __unkeyed-1 = "<leader>p";
-              __unkeyed-2 = "<cmd>lua Snacks.picker.yanky()<cr>";
-              mode = [
-                "n"
-                "x"
-              ];
-              desc = "Open Yank History";
-            }
-            {
-              __unkeyed-1 = "y";
-              __unkeyed-2 = "<Plug>(YankyYank)";
-              mode = [
-                "n"
-                "x"
-              ];
-              desc = "Yank text";
-            }
-            {
-              __unkeyed-1 = "p";
-              __unkeyed-2 = "<Plug>(YankyPutAfter)";
-              mode = [ "n" ];
-              desc = "Put yanked text after cursor";
-            }
-            {
-              __unkeyed-1 = "p";
-              __unkeyed-2 = "\"_dP";
-              mode = [ "x" ];
-              desc = "Put yanked text (preserve register)";
-            }
-            {
-              __unkeyed-1 = "P";
-              __unkeyed-2 = "<Plug>(YankyPutBefore)";
-              mode = [
-                "n"
-                "x"
-              ];
-              desc = "Put yanked text before cursor";
-            }
-            {
-              __unkeyed-1 = "gp";
-              __unkeyed-2 = "<Plug>(YankyGPutAfter)";
-              mode = [
-                "n"
-                "x"
-              ];
-              desc = "Put yanked text after selection";
-            }
-            {
-              __unkeyed-1 = "gP";
-              __unkeyed-2 = "<Plug>(YankyGPutBefore)";
-              mode = [
-                "n"
-                "x"
-              ];
-              desc = "Put yanked text before selection";
-            }
-            {
-              __unkeyed-1 = "<c-p>";
-              __unkeyed-2 = "<Plug>(YankyPreviousEntry)";
-              desc = "Select previous entry through yank history";
-            }
-            {
-              __unkeyed-1 = "<c-n>";
-              __unkeyed-2 = "<Plug>(YankyNextEntry)";
-              desc = "Select next entry through yank history";
-            }
-            {
-              __unkeyed-1 = "]p";
-              __unkeyed-2 = "<Plug>(YankyPutIndentAfterLinewise)";
-              desc = "Put indented after cursor (linewise)";
-            }
-            {
-              __unkeyed-1 = "[p";
-              __unkeyed-2 = "<Plug>(YankyPutIndentBeforeLinewise)";
-              desc = "Put indented before cursor (linewise)";
-            }
-            {
-              __unkeyed-1 = "]P";
-              __unkeyed-2 = "<Plug>(YankyPutIndentAfterLinewise)";
-              desc = "Put indented after cursor (linewise)";
-            }
-            {
-              __unkeyed-1 = "[P";
-              __unkeyed-2 = "<Plug>(YankyPutIndentBeforeLinewise)";
-              desc = "Put indented before cursor (linewise)";
-            }
-            {
-              __unkeyed-1 = ">p";
-              __unkeyed-2 = "<Plug>(YankyPutIndentAfterShiftRight)";
-              desc = "Put and indent right";
-            }
-            {
-              __unkeyed-1 = "<p";
-              __unkeyed-2 = "<Plug>(YankyPutIndentAfterShiftLeft)";
-              desc = "Put and indent left";
-            }
-            {
-              __unkeyed-1 = ">P";
-              __unkeyed-2 = "<Plug>(YankyPutIndentBeforeShiftRight)";
-              desc = "Put before and indent right";
-            }
-            {
-              __unkeyed-1 = "<P";
-              __unkeyed-2 = "<Plug>(YankyPutIndentBeforeShiftLeft)";
-              desc = "Put before and indent left";
-            }
-            {
-              __unkeyed-1 = "=p";
-              __unkeyed-2 = "<Plug>(YankyPutAfterFilter)";
-              desc = "Put after applying a filter";
-            }
-            {
-              __unkeyed-1 = "=P";
-              __unkeyed-2 = "<Plug>(YankyPutBeforeFilter)";
-              desc = "Put before applying a filter";
-            }
-          ];
-        };
+      # Loaded by its keys, not on LazyVim's file events. Loading reads the
+      # system clipboard, and xclip reports an error when the clipboard is empty.
+      lazyLoad.settings = {
+        keys = [
+          (both "<leader>p" (lib.nixvim.mkRaw "function() Snacks.picker.yanky() end") "Open Yank History")
+          (both "y" "<Plug>(YankyYank)" "Yank Text")
+          (both "p" "<Plug>(YankyPutAfter)" "Put Text After Cursor")
+          (both "P" "<Plug>(YankyPutBefore)" "Put Text Before Cursor")
+          (both "gp" "<Plug>(YankyGPutAfter)" "Put Text After Selection")
+          (both "gP" "<Plug>(YankyGPutBefore)" "Put Text Before Selection")
+          (normal "[y" "<Plug>(YankyCycleForward)" "Cycle Forward Through Yank History")
+          (normal "]y" "<Plug>(YankyCycleBackward)" "Cycle Backward Through Yank History")
+          (normal "]p" "<Plug>(YankyPutIndentAfterLinewise)" "Put Indented After Cursor (Linewise)")
+          (normal "[p" "<Plug>(YankyPutIndentBeforeLinewise)" "Put Indented Before Cursor (Linewise)")
+          (normal "]P" "<Plug>(YankyPutIndentAfterLinewise)" "Put Indented After Cursor (Linewise)")
+          (normal "[P" "<Plug>(YankyPutIndentBeforeLinewise)" "Put Indented Before Cursor (Linewise)")
+          (normal ">p" "<Plug>(YankyPutIndentAfterShiftRight)" "Put and Indent Right")
+          (normal "<p" "<Plug>(YankyPutIndentAfterShiftLeft)" "Put and Indent Left")
+          (normal ">P" "<Plug>(YankyPutIndentBeforeShiftRight)" "Put Before and Indent Right")
+          (normal "<P" "<Plug>(YankyPutIndentBeforeShiftLeft)" "Put Before and Indent Left")
+          (normal "=p" "<Plug>(YankyPutAfterFilter)" "Put After Applying a Filter")
+          (normal "=P" "<Plug>(YankyPutBeforeFilter)" "Put Before Applying a Filter")
+        ];
       };
 
       settings = {
+        system_clipboard.sync_with_ring.__raw = "not vim.env.SSH_CONNECTION";
+        highlight.timer = 150;
         ring = {
           history_length = 100;
           storage = "sqlite";

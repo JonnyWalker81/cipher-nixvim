@@ -45,10 +45,6 @@ let
     (map "v" "<A-j>" ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv" { desc = "Move Down"; })
     (map "v" "<A-k>" ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv" { desc = "Move Up"; })
 
-    (map "n" "<S-h>" "<cmd>bprevious<cr>" { desc = "Prev Buffer"; })
-    (map "n" "<S-l>" "<cmd>bnext<cr>" { desc = "Next Buffer"; })
-    (map "n" "[b" "<cmd>bprevious<cr>" { desc = "Prev Buffer"; })
-    (map "n" "]b" "<cmd>bnext<cr>" { desc = "Next Buffer"; })
     (map "n" "<leader>bb" "<cmd>e #<cr>" { desc = "Switch to Other Buffer"; })
     (map "n" "<leader>`" "<cmd>e #<cr>" { desc = "Switch to Other Buffer"; })
     (map "n" "<leader>bd" (fn "Snacks.bufdelete()") { desc = "Delete Buffer"; })
@@ -96,8 +92,6 @@ let
     (map "n" "<leader>xq" (fn (toggleList "vim.fn.getqflist({ winid = 0 })" "cclose" "copen")) {
       desc = "Quickfix List";
     })
-    (map "n" "[q" (mkRaw "vim.cmd.cprev") { desc = "Previous Quickfix"; })
-    (map "n" "]q" (mkRaw "vim.cmd.cnext") { desc = "Next Quickfix"; })
 
     (map [ "n" "x" ] "<leader>cf" (fn ''require("cipher.format").format({ force = true })'') { desc = "Format"; })
 
@@ -183,6 +177,16 @@ let
     (toggle "<leader>uh" "Snacks.toggle.inlay_hints()")
     (toggle [ "<leader>wm" "<leader>uZ" ] "Snacks.toggle.zoom()")
     (toggle "<leader>uz" "Snacks.toggle.zen()")
+    (toggle "<leader>up" ''
+      Snacks.toggle({
+        name = "Mini Pairs",
+        get = function()
+          return not vim.g.minipairs_disable
+        end,
+        set = function(state)
+          vim.g.minipairs_disable = not state
+        end,
+      })'')
     (toggle "<leader>uG" ''
       Snacks.toggle({
         name = "Git Signs",
@@ -216,7 +220,6 @@ let
 
     (map "i" "<C-a>" "<cmd>norm! ggVG<cr>" { desc = "Select all lines in buffer"; })
     (map "n" "J" "mzJ`z" { desc = "Join lines and keep the cursor in place"; })
-    (map "x" "p" "\"_dP" { desc = "Paste over selection without yanking it"; })
 
     (map "n" "<leader>uW" "<cmd>set list!<cr>" { desc = "Toggle Whitespace Display"; })
     (map "n" "gl" (fn ''vim.diagnostic.open_float(nil, { focus = false, scope = "line" })'') {

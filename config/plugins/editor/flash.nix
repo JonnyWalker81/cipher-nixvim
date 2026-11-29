@@ -1,71 +1,31 @@
+{ keymap, ... }:
+let
+  inherit (keymap) map fn;
+
+  flash = ''require("flash")'';
+in
 {
   plugins.flash = {
     enable = true;
-    settings = {
-      labels = "rsthnaio";
-    };
+    settings.labels = "rsthnaio";
   };
 
   keymaps = [
-    {
-      mode = [
-        "n"
-        "x"
-        "o"
-      ];
-      key = "s";
-      action.__raw = "function() require(\"flash\").jump() end";
-      options = {
-        silent = true;
-        desc = "Flash";
-      };
-    }
-
-    {
-      mode = [
-        "n"
-        "x"
-        "o"
-      ];
-      key = "S";
-      action.__raw = "function() require(\"flash\").treesitter() end";
-      options = {
-        silent = true;
-        desc = "Flash Treesitter";
-      };
-    }
-
-    {
-      mode = "o";
-      key = "r";
-      action.__raw = "function() require(\"flash\").remote() end";
-      options = {
-        silent = true;
-        desc = "Flash Remote";
-      };
-    }
-
-    {
-      mode = [
-        "o"
-        "x"
-      ];
-      key = "R";
-      action.__raw = "function() require(\"flash\").treesitter_search() end";
-      options = {
-        silent = true;
-        desc = "Treesitter Search";
-      };
-    }
-
-    {
-      mode = "c";
-      key = "<c-s>";
-      action.__raw = "function() require(\"flash\").toggle() end";
-      options = {
-        silent = true;
-        desc = "Toggle Flash Search";
-      };
-    }
+    (map [ "n" "x" "o" ] "s" (fn "${flash}.jump()") { desc = "Flash"; })
+    (map [ "n" "o" "x" ] "S" (fn "${flash}.treesitter()") { desc = "Flash Treesitter"; })
+    (map "o" "r" (fn "${flash}.remote()") { desc = "Remote Flash"; })
+    (map [ "o" "x" ] "R" (fn "${flash}.treesitter_search()") { desc = "Treesitter Search"; })
+    (map "c" "<c-s>" (fn "${flash}.toggle()") { desc = "Toggle Flash Search"; })
+    (map [ "n" "o" "x" ] "<c-space>"
+      (fn ''
+        ${flash}.treesitter({
+          actions = {
+            ["<c-space>"] = "next",
+            ["<BS>"] = "prev",
+          },
+        })
+      '')
+      { desc = "Treesitter Incremental Selection"; }
+    )
   ];
 }

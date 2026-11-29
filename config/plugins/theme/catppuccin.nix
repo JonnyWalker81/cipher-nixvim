@@ -26,12 +26,14 @@
             flash = true;
             fidget = true;
             gitsigns = true;
+            grug_far = true;
             indent_blankline.enabled = true;
             lsp_trouble = true;
             mini.enabled = true;
             neotree = true;
             noice = true;
             notify = true;
+            overseer = true;
             treesitter = true;
             treesitter_context = true;
             which_key = true;

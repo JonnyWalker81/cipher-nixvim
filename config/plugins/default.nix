@@ -7,6 +7,7 @@
   imports = [
     ./theme
 
+    ./ai/claudecode.nix
     ./ai/copilot.nix
     ./ai/supermaven.nix
 
@@ -15,6 +16,7 @@
     ./completion/lspkind.nix
 
     ./util/dadbod.nix
+    ./util/persistence.nix
 
     ./ui/bufferline.nix
     ./ui/lualine.nix
@@ -28,14 +30,13 @@
     ./git/neogit.nix
 
     ./editor/flash.nix
-    ./editor/harpoon.nix
+    ./editor/grug-far.nix
     ./editor/lzn.nix
     ./editor/whichkey.nix
     ./editor/yazi.nix
     ./editor/oil.nix
     ./editor/spider.nix
     ./editor/yanky.nix
-    ./editor/wordmotion.nix
     ./editor/overseer.nix
 
     ./mini

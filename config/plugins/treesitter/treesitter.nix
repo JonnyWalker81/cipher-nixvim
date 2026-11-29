@@ -17,7 +17,7 @@
       nixvimInjections = true;
     };
 
-    ts-context-commentstring.enable = true;
+    ts-comments.enable = true;
 
     treesitter-context = {
       inherit (config.plugins.treesitter) enable;

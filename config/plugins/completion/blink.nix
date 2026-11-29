@@ -98,11 +98,7 @@
               "fallback"
             ];
             "<Tab>" = [
-              "select_next"
-              "fallback"
-            ];
-            "<S-Tab>" = [
-              "select_prev"
+              (lib.nixvim.mkRaw ''require("cipher.cmp").map({ "snippet_forward", "ai_accept" })'')
               "fallback"
             ];
             "<C-f>" = [

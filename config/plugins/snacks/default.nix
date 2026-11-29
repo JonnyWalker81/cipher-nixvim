@@ -1,4 +1,7 @@
-{ config, ... }:
+{ config, keymap, ... }:
+let
+  inherit (keymap) map fn;
+in
 {
   imports = [
     ./bigfile.nix
@@ -34,4 +37,8 @@
       };
     };
   };
+
+  keymaps = [
+    (map "n" "<leader>un" (fn "Snacks.notifier.hide()") { desc = "Dismiss All Notifications"; })
+  ];
 }

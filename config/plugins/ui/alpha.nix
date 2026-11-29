@@ -36,7 +36,7 @@
         {
           type = "button";
           val = "  Find File";
-          on_press.raw = "<cmd>lua Snacks.picker.files({hidden = true})<cr>";
+          on_press.__raw = "function() Snacks.picker.files({ hidden = true }) end";
           opts = {
             keymap = [
               "n"
@@ -86,7 +86,7 @@
         {
           type = "button";
           val = "󰈚  Recent Files";
-          on_press.raw = "<cmd>lua Snacks.picker.recent()<cr>";
+          on_press.__raw = "function() Snacks.picker.recent() end";
           opts = {
             keymap = [
               "n"
@@ -111,7 +111,7 @@
         {
           type = "button";
           val = "󰈭  Find Word";
-          on_press.raw = "<cmd>lua Snacks.picker.grep()<cr>";
+          on_press.__raw = "function() Snacks.picker.grep() end";
           opts = {
             keymap = [
               "n"
@@ -136,7 +136,7 @@
         {
           type = "button";
           val = "  Restore Session";
-          on_press.raw = "require('persistence').load()";
+          on_press.__raw = "function() require('persistence').load() end";
           opts = {
             keymap = [
               "n"

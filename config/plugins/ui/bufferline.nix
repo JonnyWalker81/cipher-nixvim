@@ -1,4 +1,22 @@
 {
+  icons,
+  keymap,
+  lib,
+  ...
+}:
+let
+  inherit (keymap) map fn;
+  inherit (lib.nixvim) mkRaw toLuaObject;
+
+  bufdelete = mkRaw "function(n) Snacks.bufdelete(n) end";
+
+  filetypeIcons = {
+    octo = " ";
+    gh = " ";
+    "markdown.gh" = " ";
+  };
+in
+{
   plugins = {
     bufferline = {
       enable = true;
@@ -84,71 +102,54 @@
           };
         };
 
-        options.offsets = [
-          {
-            filetype = "neo-tree";
-            text = "Neo-tree";
-            highlight = "Directory";
-            text_align = "left";
-          }
-        ];
+        options = {
+          close_command = bufdelete;
+          right_mouse_command = bufdelete;
+          diagnostics = "nvim_lsp";
+          always_show_bufferline = false;
+          diagnostics_indicator = mkRaw ''
+            function(_, _, diag)
+              local ret = (diag.error and "${icons.diagnostics.Error}" .. diag.error .. " " or "")
+                .. (diag.warning and "${icons.diagnostics.Warning}" .. diag.warning or "")
+              return vim.trim(ret)
+            end
+          '';
+          offsets = [ { filetype = "snacks_layout_box"; } ];
+          get_element_icon = mkRaw ''
+            function(opts)
+              return (${toLuaObject filetypeIcons})[opts.filetype]
+            end
+          '';
+        };
       };
     };
   };
 
+  # Keeps the tabline right after a session restore.
+  autoCmd = [
+    {
+      event = [
+        "BufAdd"
+        "BufDelete"
+      ];
+      callback = fn "vim.schedule(function() pcall(nvim_bufferline) end)";
+    }
+  ];
+
   keymaps = [
-    {
-      mode = "n";
-      key = "<C-Tab>";
-      action = "<cmd>BufferLineCycleNext<cr>";
-      options = {
-        desc = "Cycle to next buffer";
-      };
-    }
+    (map "n" "<leader>bp" "<Cmd>BufferLineTogglePin<CR>" { desc = "Toggle Pin"; })
+    (map "n" "<leader>bP" "<Cmd>BufferLineGroupClose ungrouped<CR>" { desc = "Delete Non-Pinned Buffers"; })
+    (map "n" "<leader>br" "<Cmd>BufferLineCloseRight<CR>" { desc = "Delete Buffers to the Right"; })
+    (map "n" "<leader>bl" "<Cmd>BufferLineCloseLeft<CR>" { desc = "Delete Buffers to the Left"; })
+    (map "n" "<S-h>" "<cmd>BufferLineCyclePrev<cr>" { desc = "Prev Buffer"; })
+    (map "n" "<S-l>" "<cmd>BufferLineCycleNext<cr>" { desc = "Next Buffer"; })
+    (map "n" "[b" "<cmd>BufferLineCyclePrev<cr>" { desc = "Prev Buffer"; })
+    (map "n" "]b" "<cmd>BufferLineCycleNext<cr>" { desc = "Next Buffer"; })
+    (map "n" "[B" "<cmd>BufferLineMovePrev<cr>" { desc = "Move buffer prev"; })
+    (map "n" "]B" "<cmd>BufferLineMoveNext<cr>" { desc = "Move buffer next"; })
+    (map "n" "<leader>bj" "<cmd>BufferLinePick<cr>" { desc = "Pick Buffer"; })
 
-    {
-      mode = "n";
-      key = "<C-S-Tab>";
-      action = "<cmd>BufferLineCyclePrev<cr>";
-      options = {
-        desc = "Cycle to previous buffer";
-      };
-    }
-
-    {
-      mode = "n";
-      key = "<leader>br";
-      action = "<cmd>BufferLineCloseRight<cr>";
-      options = {
-        desc = "Delete buffers to the right";
-      };
-    }
-
-    {
-      mode = "n";
-      key = "<leader>bl";
-      action = "<cmd>BufferLineCloseLeft<cr>";
-      options = {
-        desc = "Delete buffers to the left";
-      };
-    }
-
-    {
-      mode = "n";
-      key = "<leader>bp";
-      action = "<cmd>BufferLineTogglePin<cr>";
-      options = {
-        desc = "Toggle pin";
-      };
-    }
-
-    {
-      mode = "n";
-      key = "<leader>bP";
-      action = "<Cmd>BufferLineGroupClose ungrouped<CR>";
-      options = {
-        desc = "Delete non-pinned buffers";
-      };
-    }
+    (map "n" "<C-Tab>" "<cmd>BufferLineCycleNext<cr>" { desc = "Cycle to next buffer"; })
+    (map "n" "<C-S-Tab>" "<cmd>BufferLineCyclePrev<cr>" { desc = "Cycle to previous buffer"; })
   ];
 }

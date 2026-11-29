@@ -1,98 +1,54 @@
+{ keymap, ... }:
+let
+  inherit (keymap) map fn;
+
+  step = troubleFn: quickfixCmd: fn ''
+    if require("trouble").is_open() then
+      require("trouble").${troubleFn}({ skip_groups = true, jump = true })
+    else
+      local ok, err = pcall(vim.cmd.${quickfixCmd})
+      if not ok then
+        vim.notify(err, vim.log.levels.ERROR)
+      end
+    end
+  '';
+in
 {
-  plugins = {
-    trouble = {
+  plugins.trouble = {
+    enable = true;
+
+    lazyLoad = {
       enable = true;
-      
-      lazyLoad = {
-        enable = true;
-        settings = {
-          cmd = [ "Trouble" ];
-          keys = [
-            { __unkeyed-1 = "<leader>xd"; desc = "Diagnostics"; }
-            { __unkeyed-1 = "<leader>xD"; desc = "Buffer diagnostics"; }
-            { __unkeyed-1 = "<leader>xl"; desc = "Location list"; }
-            { __unkeyed-1 = "<leader>xq"; desc = "Quickfix"; }
-            { __unkeyed-1 = "<leader>xt"; desc = "Todo"; }
-          ];
-        };
-      };
-      
-      settings = {
-        auto_close = true;
-        modes = {
-          preview_split = {
-            # NOTE: can automatically open when diagnostics exist
-            # auto_open = true;
-            mode = "diagnostics";
-            preview = {
-              type = "split";
-              relative = "win";
-              position = "right";
-              size = 0.5;
-            };
+      settings.cmd = "Trouble";
+    };
+
+    settings = {
+      auto_close = true;
+      modes = {
+        lsp.win.position = "right";
+        preview_split = {
+          mode = "diagnostics";
+          preview = {
+            type = "split";
+            relative = "win";
+            position = "right";
+            size = 0.5;
           };
         };
       };
     };
-
-    which-key.settings.spec = [
-      {
-        __unkeyed-1 = "<leader>x";
-        mode = "n";
-        icon = "";
-        group = "Trouble";
-      }
-    ];
   };
 
   keymaps = [
-    {
-      mode = "n";
-      key = "<leader>xx";
-      action = "<cmd>Trouble preview_split toggle<cr>";
-      options = {
-        desc = "Diagnostics toggle";
-      };
-    }
-    {
-      mode = "n";
-      key = "<leader>xX";
-      action = "<cmd>Trouble preview_split toggle filter.buf=0<cr>";
-      options = {
-        desc = "Buffer Diagnostics toggle";
-      };
-    }
-    {
-      mode = "n";
-      key = "<leader>cs";
-      action = "<cmd>Trouble symbols toggle focus=false<cr>";
-      options = {
-        desc = "Symbols (Trouble)";
-      };
-    }
-    {
-      mode = "n";
-      key = "<leader>cS";
-      action = "<cmd>Trouble lsp toggle focus=false win.position=right<cr>";
-      options = {
-        desc = "LSP references/definitions/... (Trouble)";
-      };
-    }
-    {
-      mode = "n";
-      key = "<leader>xL";
-      action = "<cmd>Trouble loclist toggle<cr>";
-      options = {
-        desc = "Location List toggle";
-      };
-    }
-    {
-      mode = "n";
-      key = "<leader>xQ";
-      action = "<cmd>Trouble qflist toggle<cr>";
-      options = {
-        desc = "Quickfix List toggle";
-      };
-    }
+    (map "n" "<leader>xx" "<cmd>Trouble preview_split toggle<cr>" { desc = "Diagnostics (Trouble)"; })
+    (map "n" "<leader>xX" "<cmd>Trouble preview_split toggle filter.buf=0<cr>" {
+      desc = "Buffer Diagnostics (Trouble)";
+    })
+    (map "n" "<leader>cs" "<cmd>Trouble symbols toggle<cr>" { desc = "Symbols (Trouble)"; })
+    (map "n" "<leader>cS" "<cmd>Trouble lsp toggle<cr>" { desc = "LSP references/definitions/... (Trouble)"; })
+    (map "n" "<leader>xL" "<cmd>Trouble loclist toggle<cr>" { desc = "Location List (Trouble)"; })
+    (map "n" "<leader>xQ" "<cmd>Trouble qflist toggle<cr>" { desc = "Quickfix List (Trouble)"; })
+    (map "n" "[q" (step "prev" "cprev") { desc = "Previous Trouble/Quickfix Item"; })
+    (map "n" "]q" (step "next" "cnext") { desc = "Next Trouble/Quickfix Item"; })
   ];
 }
