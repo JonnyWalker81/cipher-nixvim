@@ -14,11 +14,6 @@
       package = pkgs.vimPlugins.CopilotChat-nvim.overrideAttrs (oldAttrs: {
         doCheck = false;
       });
-      settings = {
-        integrations = {
-          fzflua = config.plugins.fzf-lua.enable;
-        };
-      };
     };
 
     # which-key.settings.spec = [

@@ -32,7 +32,6 @@
             neotree = true;
             noice = true;
             notify = true;
-            telescope.enabled = true;
             treesitter = true;
             treesitter_context = true;
             which_key = true;

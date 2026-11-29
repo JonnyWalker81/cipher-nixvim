@@ -134,11 +134,6 @@
               ]
               ++ lib.optionals config.plugins.copilot-lua.enable [
                 "copilot"
-              ]
-              ++ lib.optionals config.plugins.avante.enable [
-                "avante_commands"
-                "avante_files"
-                "avante_mentions"
               ];
             providers =
               {
@@ -204,23 +199,6 @@
                   name = "calc";
                   module = "blink.compat.source";
                   score_offset = 2;
-                };
-              }
-              // lib.optionalAttrs (config.plugins.avante.enable && config.plugins.blink-compat.enable) {
-                avante_commands = {
-                  name = "avante_commands";
-                  module = "blink.compat.source";
-                  score_offset = 90;
-                };
-                avante_files = {
-                  name = "avante_files";
-                  module = "blink.compat.source";
-                  score_offset = 100;
-                };
-                avante_mentions = {
-                  name = "avante_mentions";
-                  module = "blink.compat.source";
-                  score_offset = 1000;
                 };
               };
           };

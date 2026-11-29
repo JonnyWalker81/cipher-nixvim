@@ -8,7 +8,6 @@
 {
   imports = [
     ./files.nix
-    ./fuzzy.nix
     ./git.nix
     ./surround.nix
   ];
@@ -21,7 +20,6 @@
       modules = {
         ai = { };
         align = { };
-        basics = { };
         bracketed = { };
         icons = { };
         files = { };

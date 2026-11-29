@@ -36,7 +36,6 @@
         {
           type = "button";
           val = "  Find File";
-          # on_press.raw = "require('telescope.builtin').find_files";
           on_press.raw = "<cmd>lua Snacks.picker.files({hidden = true})<cr>";
           opts = {
             keymap = [
@@ -87,13 +86,11 @@
         {
           type = "button";
           val = "󰈚  Recent Files";
-          # on_press.raw = "require('telescope.builtin').oldfiles";
           on_press.raw = "<cmd>lua Snacks.picker.recent()<cr>";
           opts = {
             keymap = [
               "n"
               "r"
-              # "require('telescope.builtin').oldfiles"
               "<cmd>lua Snacks.picker.recent()<cr>"
               {
                 noremap = true;
@@ -114,12 +111,12 @@
         {
           type = "button";
           val = "󰈭  Find Word";
-          on_press.raw = "require('telescope.builtin').live_grep";
+          on_press.raw = "<cmd>lua Snacks.picker.grep()<cr>";
           opts = {
             keymap = [
               "n"
               "g"
-              ":Telescope live_grep <CR>"
+              "<cmd>lua Snacks.picker.grep()<cr>"
               {
                 noremap = true;
                 silent = true;

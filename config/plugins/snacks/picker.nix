@@ -9,21 +9,8 @@
       enable = true;
 
       settings = {
-        # Need to pass raw to get around being stripped by nixvim
-        # Currently, fzf-lua feels better in every way
         picker = {
-          # Add logging to help debug malloc crash
-          on_error.__raw = ''
-            function(err)
-              vim.notify("Snacks picker error: " .. tostring(err), vim.log.levels.ERROR)
-              local log = io.open("/tmp/snacks-picker-error.log", "a")
-              if log then
-                log:write(os.date("%Y-%m-%d %H:%M:%S") .. " - " .. tostring(err) .. "\n")
-                log:write(debug.traceback() .. "\n\n")
-                log:close()
-              end
-            end
-          '';
+          ui_select = true;
           layouts.default.__raw = ''
             {
               reverse = true,
@@ -51,23 +38,6 @@
           matcher = {
             frecency = true;
           };
-          debug = {
-            scores = true;
-            leaks = true;
-            files = true;
-            proc = true;
-          };
-
-          # layouts = {
-          #   select = {
-          #     layout = {
-          #       relative = "cursor";
-          #       width = 70;
-          #       min_width = 0;
-          #       row = 1;
-          #     };
-          #   };
-          # };
         };
       };
     };
@@ -169,9 +139,9 @@
           {
             mode = "n";
             key = "<leader>fg";
-            action = ''<cmd>lua Snacks.picker.registers()<cr>'';
+            action = ''<cmd>lua Snacks.picker.grep()<cr>'';
             options = {
-              desc = "Find registers";
+              desc = "Live grep";
             };
           }
           {
@@ -223,7 +193,6 @@
               desc = "Undo History";
             };
           }
-          # Profiler
           {
             mode = "n";
             key = "<leader>X";
@@ -232,8 +201,6 @@
               desc = "Toggle Neovim profiler";
             };
           }
-        ]
-        ++ lib.optionals (!config.plugins.fzf-lua.enable) [
           {
             mode = "n";
             key = "<leader>f'";
@@ -258,15 +225,6 @@
               desc = "Resume find";
             };
           }
-          {
-            mode = "n";
-            key = "<leader>bb";
-            action = ''<cmd>lua Snacks.picker.buffers({ sort_lastused = true })<cr>'';
-            options = {
-              desc = "Find buffers";
-            };
-          }
-          # Re-enabled now that Haskell crash is fixed
           {
             mode = "n";
             key = "<leader><leader>";
@@ -339,22 +297,6 @@
               desc = "Live grep";
             };
           }
-          # {
-          #   mode = "n";
-          #   key = "<leader>gB";
-          #   action = ''<cmd>lua Snacks.picker.git_branches()<cr>'';
-          #   options = {
-          #     desc = "Find git branches";
-          #   };
-          # }
-          # {
-          #   mode = "n";
-          #   key = "<leader>gC";
-          #   action = ''<cmd>lua Snacks.picker.git_commits()<cr>'';
-          #   options = {
-          #     desc = "Find git commits";
-          #   };
-          # }
           {
             mode = "n";
             key = "<leader>gs";
@@ -363,22 +305,6 @@
               desc = "Find git status";
             };
           }
-          # {
-          #   mode = "n";
-          #   key = "<leader>gS";
-          #   action = ''<cmd>lua Snacks.picker.git_stash()<cr>'';
-          #   options = {
-          #     desc = "Find git stashes";
-          #   };
-          # }
-          # {
-          #   mode = "n";
-          #   key = "<leader>la";
-          #   action = ''<cmd>lua Snacks.picker.lsp_code_actions()<cr>'';
-          #   options = {
-          #     desc = "Code Action";
-          #   };
-          # }
         ]
       );
 }

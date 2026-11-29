@@ -169,16 +169,12 @@
   '';
 
   keymaps = [
-    # Hover documentation (with ufo integration)
     {
       mode = "n";
       key = "K";
       action.__raw = ''
         function()
-          local winid = require("ufo").peekFoldedLinesUnderCursor()
-          if not winid then
-            vim.lsp.buf.hover({ border = "rounded", max_width = 80 })
-          end
+          vim.lsp.buf.hover({ border = "rounded", max_width = 80 })
         end
       '';
       options = {
