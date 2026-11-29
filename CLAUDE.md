@@ -1,145 +1,112 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Repository Overview
+## What this repository is
 
-This is a nixvim configuration repository that provides a declarative Neovim configuration using Nix. The configuration is structured as a Nix flake that produces a fully configured Neovim package.
+This is a Neovim configuration written in Nix with nixvim. `flake.nix` builds one Neovim package from the module in `config/`. `~/nixos-config` consumes this repository as its `nixvim` flake input.
 
-## Essential Commands
+The configuration is shaped like LazyVim. It has LazyVim's keys, options, autocmds, and the glue code that LazyVim layers over its plugins. It does not use lazy.nvim or Mason. Nix installs every plugin, tool, and language server.
 
-### Testing Configuration
+## Rules
+
+- Nix declares the configuration. Declare plugins, options, keymaps, autocmds, user commands, and which-key groups with nixvim options (`plugins.*`, `opts`, `globals`, `keymaps`, `autoCmd`, `autoGroups`, `userCommands`).
+- Lua only holds functions that must run inside the editor. Put them in `config/lua/cipher/<name>.lua`. A short one-off callback can stay inline as `__raw`.
+- LazyVim's default key wins a collision. When one of your own tools wants a LazyVim key, move the tool.
+- Take a plugin from its nixvim module, `plugins.<name>`. If nixvim has no module, add `pkgs.vimPlugins.<name>` to `extraPlugins`. Do not add a flake input for a plugin.
+- Name an autocmd group `cipher_<name>` where LazyVim names it `lazyvim_<name>`.
+- To remove a plugin, remove its file, its import, and every reference to it.
+- Keep a comment only for a reason that the code cannot show.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `flake.nix` | Flake inputs, the lualine and hmts overlays, and the package output |
+| `lib/default.nix` | `keymap.map`, `keymap.fn`, and `icons`, passed to every module |
+| `config/default.nix` | Imports the modules below |
+| `config/settings.nix` | Options and globals, including `mapleader`, `autoformat`, and `root_spec` |
+| `config/autocmd.nix` | LazyVim's autocmds in `cipher_*` groups |
+| `config/keymaps.nix` | LazyVim's general keymaps, the `<leader>u` toggle list, and the user's own maps |
+| `config/cipher.nix` | Ships the `cipher.*` Lua modules and wires the root cache and format-on-save autocmds |
+| `config/lua/cipher/` | The Lua glue modules |
+| `config/plugins/default.nix` | Imports one file per plugin, grouped by directory |
+| `config/plugins/lsp/keymaps.nix` | The one LSP key table |
+| `config/plugins/snacks/picker.nix` | LazyVim's picker keys |
+| `config/plugins/editor/whichkey.nix` | LazyVim's which-key groups |
+| `scripts/parity/` | The parity gate |
+
+A file has no effect unless a chain of imports from `config/default.nix` reaches it.
+
+## The `cipher.*` Lua modules
+
+Each module ports the LazyVim file named in its first line. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
+
+| Module | Holds | Called from |
+|---|---|---|
+| `cipher.root` | Project root detection: LSP workspace folders, then `.git` or `lua`, then cwd | `config/keymaps.nix`, the pickers, the explorer, lualine |
+| `cipher.format` | `enabled`, `toggle`, `enable`, `format`, `formatexpr`. Reads `vim.g.autoformat` and `vim.b.autoformat` | The `BufWritePre` autocmd in `config/cipher.nix`, `<leader>cf`, `<leader>uf` |
+| `cipher.lsp` | `setup` sets each LSP key only in buffers where a client supports the methods in `has`. Also inlay hints, folds, code actions, and peek | `config/plugins/lsp/keymaps.nix` |
+| `cipher.lint` | Debounced nvim-lint run | `config/plugins/lsp/lint.nix` |
+| `cipher.mini` | The mini.pairs wrapper and the `g` whole-buffer text object for mini.ai | `config/plugins/mini/default.nix` |
+| `cipher.cmp` | `map` builds the `<Tab>` chain from named actions. Supermaven registers `ai_accept` when it loads | `config/plugins/completion/blink.nix`, `config/plugins/ai/supermaven.nix` |
+| `cipher.lualine` | `root_dir` and `pretty_path` statusline components | `config/plugins/ui/lualine.nix` |
+| `cipher.treesitter` | Buffer-local move keys for nvim-treesitter-textobjects | `config/plugins/treesitter/treesitter-textobjects.nix` |
+
+## Key scheme
+
+The leader is `<space>` and the local leader is `\`. The prefixes are LazyVim's: `<leader>b` buffer, `<leader>c` code, `<leader>f` file and find, `<leader>g` git, `<leader>gh` hunks, `<leader>q` quit and session, `<leader>s` search, `<leader>u` ui toggles, `<leader>w` windows, `<leader>x` diagnostics and quickfix, `<leader><tab>` tabs.
+
+The user's own tools sit on keys that LazyVim leaves free:
+
+| Tool | Keys |
+|---|---|
+| claudecode.nvim | `<leader>a` group |
+| overseer | `<leader>o` group. `<leader>og`, `<leader>oG`, and `<leader>op` run the Go test templates. `<leader>or` restarts the last task |
+| LSP peek | `<leader>cpd`, `<leader>cpt` |
+| Go embedded-SQL format | `<leader>cF` |
+| Run the current Go file | `<leader>cx`, in Go buffers only |
+| dadbod UI | `<leader>D` |
+| yazi | `<leader>fy`, `<leader>fY` |
+| mini.files | `<leader>fm`, `<leader>fM` |
+| oil | `-` |
+| neogit | `<leader>gn` |
+| Snacks undo picker | `<leader>su` |
+
+In insert mode, `<Tab>` jumps to the next snippet stop. If no snippet is active, it accepts the Supermaven suggestion. If there is no suggestion, it inserts a tab.
+
+## Verify
+
+Stage each new file with `git add` first. Nix leaves untracked files out of a flake.
+
 ```bash
-# Run the configured Neovim to test changes
-nix run .
-
-# Verify configuration is valid (catches syntax errors and invalid options)
-nix flake check
-
-# Build the Neovim derivation without running it
-nix build .
+scripts/parity/verify.sh /tmp/parity.tsv
 ```
 
-### Development Workflow
-```bash
-# After making changes, always run:
-nix flake check  # Validates the configuration
-nix run .        # Tests the actual Neovim instance
+The script builds this configuration through `~/nixos-config`, runs `scripts/parity/probe.lua` in the built `nvim`, and prints a line such as `PARITY pass=377 fail=0 inconclusive=0 excluded=19`. It then lists each row that did not pass. The TSV file has one row per check. A Nix evaluation error prints before the `PARITY` line.
 
-# If you get "path does not exist" errors during flake check:
-git add <new-file>  # Flake checks require files to be staged in git
-```
+The run passes when the line shows `fail=0 inconclusive=0` and the script exits 0.
 
-## Architecture & Key Concepts
+`scripts/parity/lazyvim-keys.tsv` lists LazyVim's keys. `scripts/parity/exclusions.tsv` lists the keys that this configuration leaves out, each with a reason.
 
-### Configuration Structure
-The configuration follows a modular architecture where each aspect of Neovim is configured in separate Nix files:
+Do not build with `nix build .` or `nix run .` in this repository. Both fail on a stale plugin hash in this repository's own `flake.lock`. The script builds with the inputs that `~/nixos-config` pins, which is what the installed editor uses.
 
-- **Entry Point**: `flake.nix` defines the Nix flake that builds the Neovim package
-- **Main Config**: `config/default.nix` imports all configuration modules
-- **Plugin Organization**: `config/plugins/default.nix` imports categorized plugin configurations:
-  - `ai/` - AI assistants (Copilot, Supermaven, Avante)
-  - `completion/` - Completion engines (Blink)
-  - `editor/` - Editor enhancements (Flash, Yanky, etc.)
-  - `git/` - Git integration
-  - `lang/` - Language-specific LSP configurations
-  - `lsp/` - Core LSP and formatting setup
-  - `theme/` - Colorscheme configurations
-  - `ui/` - UI enhancements (Lualine, Alpha, etc.)
+To try something by hand, run the `nvim` path that the script prints. Point `XDG_STATE_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME`, and `CLAUDE_CONFIG_DIR` at a temporary directory so that the run does not write to your real state.
 
-### Key Implementation Patterns
+## Add a key
 
-#### 1. Lazy Loading with lz-n
-Many plugins support lazy loading via the `lazyLoad` attribute:
-```nix
-plugins.telescope = {
-  enable = true;
-  lazyLoad = {
-    enable = true;
-    settings = {
-      cmd = [ "Telescope" ];
-      keys = [ { __unkeyed-1 = "<leader>ff"; desc = "Find files"; } ];
-    };
-  };
-};
-```
+1. Check `scripts/parity/lazyvim-keys.tsv`. If LazyVim uses the key, pick another one.
+2. Add the key to the `keymaps` list in the file of the plugin that it drives. Use `keymap.map mode lhs rhs { desc = "..."; }`. Use `keymap.fn "<lua>"` when the right-hand side is a Lua call.
+3. For a key that needs an LSP capability, add a row to `keys` in `config/plugins/lsp/keymaps.nix` and name the method in `has`.
+4. For a toggle, add a row to `toggles` in `config/keymaps.nix`.
+5. For a key that belongs to one filetype, put it in `files."after/ftplugin/<ft>.lua".keymaps` with `buffer = true`.
+6. If the key starts a new prefix, add a group to `plugins.which-key.settings.spec` in the same file.
+7. Run the gate.
 
-#### 2. Conditional Configuration
-Use `lib.mkIf` and `lib.optionals` for conditional settings:
-```nix
-keymaps = lib.optionals config.plugins.avante.enable [ ... ];
-```
+## Add a plugin
 
-#### 3. Raw Lua Code
-For complex logic, use `__raw` or direct Lua strings:
-```nix
-settings.cond.__raw = ''
-  function()
-    return vim.fn.argc() == 0
-  end
-'';
-```
-
-#### 4. Icon System
-Icons are centralized in `lib/icons.nix` and referenced throughout:
-```nix
-{ icons, ... }: {
-  plugins.lualine.settings.sections.lualine_c = [
-    { __unkeyed = icons.diagnostics.Error; }
-  ];
-}
-```
-
-### Common Pitfalls & Solutions
-
-#### LazyLoad Support
-Not all plugins support the `lazyLoad` attribute. Check nixvim documentation or use flake check to verify. Plugins without support will error with "The option `plugins.<name>.lazyLoad' does not exist".
-
-#### String Interpolation in Lua
-When using `extraConfigLua`, be careful with single quotes in Lua strings within Nix multiline strings:
-```nix
-# Bad - will cause syntax error
-cond.__raw = ''
-  vim.fn.finddir('.git', path)
-'';
-
-# Good - use double quotes
-cond.__raw = ''
-  vim.fn.finddir(".git", path)
-'';
-```
-
-#### LSP Capabilities
-The `plugins.lsp.capabilities` option expects a string, not an attribute set:
-```nix
-# Wrong
-capabilities.__raw = ''...''
-
-# Correct  
-capabilities = ''...''
-```
-
-#### Multiple extraConfigLua
-You cannot define `extraConfigLua` multiple times in the same scope. Merge all Lua code into a single `extraConfigLua` block.
-
-### Performance Considerations
-
-1. **Lazy Loading**: Always enable lazy loading for heavy plugins (Telescope, Treesitter extensions, Git plugins)
-2. **Treesitter**: Disable `additional_vim_regex_highlighting` for better performance
-3. **LSP**: Language servers auto-start based on filetype - no need for manual optimization
-
-### Testing Plugin Changes
-
-When adding/modifying plugins:
-1. Check if the plugin supports nixvim's `lazyLoad` mechanism
-2. Verify keybindings don't conflict using the keymaps defined across files
-3. Run `nix flake check` to catch configuration errors
-4. Test the actual functionality with `nix run .`
-
-### Flake Inputs
-
-The flake uses several key inputs:
-- `nixvim` - The main nixvim framework
-- `nixpkgs` - Unstable channel for latest packages
-- `neovim-nightly-overlay` - For bleeding-edge Neovim features
-- `blink-cmp` - Modern completion engine
+1. Create `config/plugins/<group>/<name>.nix` and set `plugins.<name>.enable = true`. Put the plugin's settings and keymaps in the same file.
+2. Import the file in `config/plugins/default.nix`.
+3. If the plugin needs a function at runtime, add `config/lua/cipher/<name>.lua` and add `<name>` to `modules` in `config/cipher.nix`. Pass the data from Nix with `lib.nixvim.toLuaObject`.
+4. To load the plugin on demand, set `plugins.<name>.lazyLoad.settings` with `cmd`, `event`, or `keys`. lz.n loads the plugin, and `lzn-auto-require` loads it on the first `require`.
+5. Run `git add` on the new files, and then run the gate.
