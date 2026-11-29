@@ -204,7 +204,7 @@ x	<leader>ca	lsp	codeAction	Code Action	plugins/lsp/init.lua
 n	<leader>cc	lsp	codeLens	Run Codelens	plugins/lsp/init.lua
 x	<leader>cc	lsp	codeLens	Run Codelens	plugins/lsp/init.lua
 n	<leader>cC	lsp	codeLens	Refresh & Display Codelens	plugins/lsp/init.lua
-n	<leader>cR	lsp		Rename File	plugins/lsp/init.lua
+n	<leader>cR	lsp	workspace/didRenameFiles	Rename File	plugins/lsp/init.lua
 n	<leader>cr	lsp	rename	Rename	plugins/lsp/init.lua
 n	<leader>cA	lsp	codeAction	Source Action	plugins/lsp/init.lua
 n	<leader>,	global		Buffers	plugins/extras/editor/snacks_picker.lua

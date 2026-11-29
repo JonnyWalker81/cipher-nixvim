@@ -53,7 +53,7 @@ for rel in FILES:
         if s.startswith("--"):
             continue
         desc = re.search(r'desc\s*=\s*"([^"]*)"', s)
-        has = re.search(r'has\s*=\s*"([^"]*)"', s)
+        has = re.search(r'has\s*=\s*\{?\s*"([^"]*)"', s)
         m = re.search(r'\bmap\(\s*(\{[^}]*\}|"[^"]*")\s*,\s*"([^"]+)"', s)
         if m:
             d = desc.group(1) if desc else ""

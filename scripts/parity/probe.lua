@@ -208,6 +208,34 @@ local function check_modules()
   check("module-present", "mini.pairs is set up", _G.MiniPairs ~= nil, "loadable but setup() never ran")
 end
 
+local DESCRIPTIONS = {
+  { "n", "<leader>sr", "Replace" },
+  { "n", "<leader>ff", "Find Files" },
+  { "n", "<leader>e", "Explorer" },
+  { "n", "<leader>gg", "Lazygit" },
+  { "n", "<leader>qs", "Session" },
+  { "n", "<leader>ac", "Claude" },
+}
+
+-- Presence alone passes when another plugin already sits on LazyVim's key.
+local function check_descriptions()
+  for _, want in ipairs(DESCRIPTIONS) do
+    local mode, lhs, text = want[1], want[2], want[3]
+    local m = global_maps(mode)[keycode(lhs)]
+    local desc = m and m.desc or ""
+    check("key-owner", mode .. " " .. lhs, desc:find(text, 1, true) ~= nil, ("want desc containing %q, got %q"):format(text, desc))
+  end
+  for _, lhs in ipairs({ "<leader>cc", "<leader>cR", "<leader>cp" }) do
+    local m = global_maps("n")[keycode(lhs)]
+    check("key-owner", "n " .. lhs .. " is not a global map", m == nil, m and (m.desc or m.rhs) or "")
+  end
+
+  pcall(require, "supermaven-nvim")
+  vim.wait(300)
+  local cw = global_maps("i")[vim.keycode("<C-w>")]
+  check("key-owner", "i <C-w> stays delete-word", cw == nil or cw.rhs == "<C-G>u<C-W>", cw and (cw.desc or cw.rhs) or "")
+end
+
 local function check_global_keys(spec, excluded)
   local cache = {}
   for _, row in ipairs(spec) do
@@ -221,7 +249,7 @@ local function check_global_keys(spec, excluded)
       end
     end
   end
-  check("key", "i <C-w> stays delete-word", global_maps("i")[vim.keycode("<C-w>")] == nil, "an insert-mode <C-w> map exists")
+  check_descriptions()
 end
 
 local function check_lsp_keys(spec, excluded, buf)
