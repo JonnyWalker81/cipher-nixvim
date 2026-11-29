@@ -1,0 +1,277 @@
+mode	lhs	scope	has	desc	source
+n	j	global		Down	config/keymaps.lua
+x	j	global		Down	config/keymaps.lua
+n	<Down>	global		Down	config/keymaps.lua
+x	<Down>	global		Down	config/keymaps.lua
+n	k	global		Up	config/keymaps.lua
+x	k	global		Up	config/keymaps.lua
+n	<Up>	global		Up	config/keymaps.lua
+x	<Up>	global		Up	config/keymaps.lua
+n	<C-h>	global		Go to Left Window	config/keymaps.lua
+n	<C-j>	global		Go to Lower Window	config/keymaps.lua
+n	<C-k>	global		Go to Upper Window	config/keymaps.lua
+n	<C-l>	global		Go to Right Window	config/keymaps.lua
+n	<C-Up>	global		Increase Window Height	config/keymaps.lua
+n	<C-Down>	global		Decrease Window Height	config/keymaps.lua
+n	<C-Left>	global		Decrease Window Width	config/keymaps.lua
+n	<C-Right>	global		Increase Window Width	config/keymaps.lua
+n	<A-j>	global		Move Down	config/keymaps.lua
+n	<A-k>	global		Move Up	config/keymaps.lua
+i	<A-j>	global		Move Down	config/keymaps.lua
+i	<A-k>	global		Move Up	config/keymaps.lua
+v	<A-j>	global		Move Down	config/keymaps.lua
+v	<A-k>	global		Move Up	config/keymaps.lua
+n	<S-h>	global		Prev Buffer	config/keymaps.lua
+n	<S-l>	global		Next Buffer	config/keymaps.lua
+n	[b	global		Prev Buffer	config/keymaps.lua
+n	]b	global		Next Buffer	config/keymaps.lua
+n	<leader>bb	global		Switch to Other Buffer	config/keymaps.lua
+n	<leader>`	global		Switch to Other Buffer	config/keymaps.lua
+n	<leader>bd	global			config/keymaps.lua
+n	<leader>bo	global			config/keymaps.lua
+n	<leader>bi	global			config/keymaps.lua
+n	<leader>bD	global		Delete Buffer and Window	config/keymaps.lua
+i	<esc>	global			config/keymaps.lua
+n	<esc>	global			config/keymaps.lua
+s	<esc>	global			config/keymaps.lua
+n	n	global		Next Search Result	config/keymaps.lua
+x	n	global		Next Search Result	config/keymaps.lua
+o	n	global		Next Search Result	config/keymaps.lua
+n	N	global		Prev Search Result	config/keymaps.lua
+x	N	global		Prev Search Result	config/keymaps.lua
+o	N	global		Prev Search Result	config/keymaps.lua
+i	,	global		,<c-g>u	config/keymaps.lua
+i	.	global		.<c-g>u	config/keymaps.lua
+i	;	global		;<c-g>u	config/keymaps.lua
+i	<C-s>	global		Save File	config/keymaps.lua
+x	<C-s>	global		Save File	config/keymaps.lua
+n	<C-s>	global		Save File	config/keymaps.lua
+s	<C-s>	global		Save File	config/keymaps.lua
+n	<leader>K	global		Keywordprg	config/keymaps.lua
+x	<	global		<gv	config/keymaps.lua
+x	>	global		>gv	config/keymaps.lua
+n	gco	global		Add Comment Below	config/keymaps.lua
+n	gcO	global		Add Comment Above	config/keymaps.lua
+n	<leader>l	global		Lazy	config/keymaps.lua
+n	<leader>fn	global		New File	config/keymaps.lua
+n	<leader>xl	global			config/keymaps.lua
+n	<leader>xq	global			config/keymaps.lua
+n	[q	global		Previous Quickfix	config/keymaps.lua
+n	]q	global		Next Quickfix	config/keymaps.lua
+n	<leader>cf	global			config/keymaps.lua
+x	<leader>cf	global			config/keymaps.lua
+n	<leader>cd	global		Line Diagnostics	config/keymaps.lua
+n	]d	global		Next Diagnostic	config/keymaps.lua
+n	[d	global		Prev Diagnostic	config/keymaps.lua
+n	]e	global		Next Error	config/keymaps.lua
+n	[e	global		Prev Error	config/keymaps.lua
+n	]w	global		Next Warning	config/keymaps.lua
+n	[w	global		Prev Warning	config/keymaps.lua
+n	<leader>uf	global		toggle	config/keymaps.lua
+n	<leader>uF	global		toggle	config/keymaps.lua
+n	<leader>us	global		toggle	config/keymaps.lua
+n	<leader>uw	global		toggle	config/keymaps.lua
+n	<leader>uL	global		toggle	config/keymaps.lua
+n	<leader>ud	global		toggle	config/keymaps.lua
+n	<leader>ul	global		toggle	config/keymaps.lua
+n	<leader>uc	global		toggle	config/keymaps.lua
+n	<leader>uA	global		toggle	config/keymaps.lua
+n	<leader>uT	global		toggle	config/keymaps.lua
+n	<leader>ub	global		toggle	config/keymaps.lua
+n	<leader>uD	global		toggle	config/keymaps.lua
+n	<leader>ua	global		toggle	config/keymaps.lua
+n	<leader>ug	global		toggle	config/keymaps.lua
+n	<leader>uS	global		toggle	config/keymaps.lua
+n	<leader>dpp	global		toggle	config/keymaps.lua
+n	<leader>dph	global		toggle	config/keymaps.lua
+n	<leader>uh	global		toggle	config/keymaps.lua
+n	<leader>gg	global		Lazygit (Root Dir)	config/keymaps.lua
+n	<leader>gG	global		Lazygit (cwd)	config/keymaps.lua
+n	<leader>gL	global		Git Log (cwd)	config/keymaps.lua
+n	<leader>gb	global		Git Blame Line	config/keymaps.lua
+n	<leader>gf	global		Git Current File History	config/keymaps.lua
+n	<leader>gl	global		Git Log	config/keymaps.lua
+n	<leader>gB	global		Git Browse (open)	config/keymaps.lua
+x	<leader>gB	global		Git Browse (open)	config/keymaps.lua
+n	<leader>gY	global			config/keymaps.lua
+x	<leader>gY	global			config/keymaps.lua
+n	<leader>qq	global		Quit All	config/keymaps.lua
+n	<leader>ui	global		Inspect Pos	config/keymaps.lua
+n	<leader>uI	global		Inspect Tree	config/keymaps.lua
+n	<leader>L	global		LazyVim Changelog	config/keymaps.lua
+n	<leader>fT	global		Terminal (cwd)	config/keymaps.lua
+n	<leader>ft	global		Terminal (Root Dir)	config/keymaps.lua
+n	<c-/>	global		Terminal (Root Dir)	config/keymaps.lua
+t	<c-/>	global		Terminal (Root Dir)	config/keymaps.lua
+n	<c-_>	global		which_key_ignore	config/keymaps.lua
+t	<c-_>	global		which_key_ignore	config/keymaps.lua
+n	<leader>-	global		Split Window Below	config/keymaps.lua
+n	<leader>|	global		Split Window Right	config/keymaps.lua
+n	<leader>wd	global		Delete Window	config/keymaps.lua
+n	<leader>wm	global		toggle	config/keymaps.lua
+n	<leader>uZ	global		toggle	config/keymaps.lua
+n	<leader>uz	global		toggle	config/keymaps.lua
+n	<leader><tab>l	global		Last Tab	config/keymaps.lua
+n	<leader><tab>o	global		Close Other Tabs	config/keymaps.lua
+n	<leader><tab>f	global		First Tab	config/keymaps.lua
+n	<leader><tab><tab>	global		New Tab	config/keymaps.lua
+n	<leader><tab>]	global		Next Tab	config/keymaps.lua
+n	<leader><tab>d	global		Close Tab	config/keymaps.lua
+n	<leader><tab>[	global		Previous Tab	config/keymaps.lua
+n	<localleader>r	global		Run Lua	config/keymaps.lua
+x	<localleader>r	global		Run Lua	config/keymaps.lua
+n	s	global		Flash	plugins/editor.lua
+x	s	global		Flash	plugins/editor.lua
+o	s	global		Flash	plugins/editor.lua
+n	S	global		Flash Treesitter	plugins/editor.lua
+o	S	global		Flash Treesitter	plugins/editor.lua
+x	S	global		Flash Treesitter	plugins/editor.lua
+o	r	global		Remote Flash	plugins/editor.lua
+o	R	global		Treesitter Search	plugins/editor.lua
+x	R	global		Treesitter Search	plugins/editor.lua
+c	<c-s>	global		Toggle Flash Search	plugins/editor.lua
+n	gx	global		Open with system app	plugins/editor.lua
+n	]h	global			plugins/editor.lua
+n	[h	global			plugins/editor.lua
+n	]H	global		Last Hunk	plugins/editor.lua
+n	[H	global		First Hunk	plugins/editor.lua
+n	<leader>ghs	global		Stage Hunk	plugins/editor.lua
+x	<leader>ghs	global		Stage Hunk	plugins/editor.lua
+n	<leader>ghr	global		Reset Hunk	plugins/editor.lua
+x	<leader>ghr	global		Reset Hunk	plugins/editor.lua
+n	<leader>ghS	global		Stage Buffer	plugins/editor.lua
+n	<leader>ghu	global		Undo Stage Hunk	plugins/editor.lua
+n	<leader>ghR	global		Reset Buffer	plugins/editor.lua
+n	<leader>ghp	global		Preview Hunk Inline	plugins/editor.lua
+n	<leader>ghb	global		Blame Line	plugins/editor.lua
+n	<leader>ghB	global		Blame Buffer	plugins/editor.lua
+n	<leader>ghd	global		Diff This	plugins/editor.lua
+n	<leader>ghD	global		Diff This ~	plugins/editor.lua
+o	ih	global		GitSigns Select Hunk	plugins/editor.lua
+x	ih	global		GitSigns Select Hunk	plugins/editor.lua
+n	<leader>uG	global		toggle	plugins/editor.lua
+n	<leader>xx	global		Diagnostics (Trouble)	plugins/editor.lua
+n	<leader>xX	global		Buffer Diagnostics (Trouble)	plugins/editor.lua
+n	<leader>cs	global		Symbols (Trouble)	plugins/editor.lua
+n	<leader>cS	global		LSP references/definitions/... (Trouble)	plugins/editor.lua
+n	<leader>xL	global		Location List (Trouble)	plugins/editor.lua
+n	<leader>xQ	global		Quickfix List (Trouble)	plugins/editor.lua
+n	]t	global		Next Todo Comment	plugins/editor.lua
+n	[t	global		Previous Todo Comment	plugins/editor.lua
+n	<leader>xt	global		Todo (Trouble)	plugins/editor.lua
+n	<leader>xT	global		Todo/Fix/Fixme (Trouble)	plugins/editor.lua
+n	<leader>st	global		Todo	plugins/editor.lua
+n	<leader>sT	global		Todo/Fix/Fixme	plugins/editor.lua
+n	<leader>bp	global		Toggle Pin	plugins/ui.lua
+n	<leader>bP	global		Delete Non-Pinned Buffers	plugins/ui.lua
+n	<leader>br	global		Delete Buffers to the Right	plugins/ui.lua
+n	<leader>bl	global		Delete Buffers to the Left	plugins/ui.lua
+n	[B	global		Move buffer prev	plugins/ui.lua
+n	]B	global		Move buffer next	plugins/ui.lua
+n	<leader>bj	global		Pick Buffer	plugins/ui.lua
+n	<leader>sn	global		+noice	plugins/ui.lua
+c	<S-Enter>	global		Redirect Cmdline	plugins/ui.lua
+n	<leader>snl	global		Noice Last Message	plugins/ui.lua
+n	<leader>snh	global		Noice History	plugins/ui.lua
+n	<leader>sna	global		Noice All	plugins/ui.lua
+n	<leader>snd	global		Dismiss All	plugins/ui.lua
+n	<leader>snt	global		Noice Picker (Telescope/FzfLua)	plugins/ui.lua
+i	<c-f>	global		Scroll Forward	plugins/ui.lua
+n	<c-f>	global		Scroll Forward	plugins/ui.lua
+s	<c-f>	global		Scroll Forward	plugins/ui.lua
+i	<c-b>	global		Scroll Backward	plugins/ui.lua
+n	<c-b>	global		Scroll Backward	plugins/ui.lua
+s	<c-b>	global		Scroll Backward	plugins/ui.lua
+n	<leader>un	global		Dismiss All Notifications	plugins/ui.lua
+n	<leader>.	global		Toggle Scratch Buffer	plugins/util.lua
+n	<leader>S	global		Select Scratch Buffer	plugins/util.lua
+n	<leader>dps	global		Profiler Scratch Buffer	plugins/util.lua
+n	<leader>qs	global		Restore Session	plugins/util.lua
+n	<leader>qS	global		Select Session	plugins/util.lua
+n	<leader>ql	global		Restore Last Session	plugins/util.lua
+n	<leader>qd	global		Don't Save Current Session	plugins/util.lua
+n	<leader>cl	lsp		Lsp Info	plugins/lsp/init.lua
+n	gd	lsp	definition	Goto Definition	plugins/lsp/init.lua
+n	gr	lsp		References	plugins/lsp/init.lua
+n	gI	lsp		Goto Implementation	plugins/lsp/init.lua
+n	gy	lsp		Goto T[y]pe Definition	plugins/lsp/init.lua
+n	gD	lsp		Goto Declaration	plugins/lsp/init.lua
+n	K	lsp		Hover	plugins/lsp/init.lua
+n	gK	lsp	signatureHelp	Signature Help	plugins/lsp/init.lua
+i	<c-k>	lsp	signatureHelp	Signature Help	plugins/lsp/init.lua
+n	<leader>ca	lsp	codeAction	Code Action	plugins/lsp/init.lua
+x	<leader>ca	lsp	codeAction	Code Action	plugins/lsp/init.lua
+n	<leader>cc	lsp	codeLens	Run Codelens	plugins/lsp/init.lua
+x	<leader>cc	lsp	codeLens	Run Codelens	plugins/lsp/init.lua
+n	<leader>cC	lsp	codeLens	Refresh & Display Codelens	plugins/lsp/init.lua
+n	<leader>cR	lsp		Rename File	plugins/lsp/init.lua
+n	<leader>cr	lsp	rename	Rename	plugins/lsp/init.lua
+n	<leader>cA	lsp	codeAction	Source Action	plugins/lsp/init.lua
+n	<leader>,	global		Buffers	plugins/extras/editor/snacks_picker.lua
+n	<leader>/	global		Grep (Root Dir)	plugins/extras/editor/snacks_picker.lua
+n	<leader>:	global		Command History	plugins/extras/editor/snacks_picker.lua
+n	<leader><space>	global		Find Files (Root Dir)	plugins/extras/editor/snacks_picker.lua
+n	<leader>n	global		Notification History	plugins/extras/editor/snacks_picker.lua
+n	<leader>fb	global		Buffers	plugins/extras/editor/snacks_picker.lua
+n	<leader>fB	global		Buffers (all)	plugins/extras/editor/snacks_picker.lua
+n	<leader>fc	global		Find Config File	plugins/extras/editor/snacks_picker.lua
+n	<leader>ff	global		Find Files (Root Dir)	plugins/extras/editor/snacks_picker.lua
+n	<leader>fF	global		Find Files (cwd)	plugins/extras/editor/snacks_picker.lua
+n	<leader>fg	global		Find Files (git-files)	plugins/extras/editor/snacks_picker.lua
+n	<leader>fr	global		Recent	plugins/extras/editor/snacks_picker.lua
+n	<leader>fR	global		Recent (cwd)	plugins/extras/editor/snacks_picker.lua
+n	<leader>fp	global		Projects	plugins/extras/editor/snacks_picker.lua
+n	<leader>gd	global		Git Diff (hunks)	plugins/extras/editor/snacks_picker.lua
+n	<leader>gD	global		Git Diff (origin)	plugins/extras/editor/snacks_picker.lua
+n	<leader>gs	global		Git Status	plugins/extras/editor/snacks_picker.lua
+n	<leader>gS	global		Git Stash	plugins/extras/editor/snacks_picker.lua
+n	<leader>gi	global		GitHub Issues (open)	plugins/extras/editor/snacks_picker.lua
+n	<leader>gI	global		GitHub Issues (all)	plugins/extras/editor/snacks_picker.lua
+n	<leader>gp	global		GitHub Pull Requests (open)	plugins/extras/editor/snacks_picker.lua
+n	<leader>gP	global		GitHub Pull Requests (all)	plugins/extras/editor/snacks_picker.lua
+n	<leader>sb	global		Buffer Lines	plugins/extras/editor/snacks_picker.lua
+n	<leader>sB	global		Grep Open Buffers	plugins/extras/editor/snacks_picker.lua
+n	<leader>sg	global		Grep (Root Dir)	plugins/extras/editor/snacks_picker.lua
+n	<leader>sG	global		Grep (cwd)	plugins/extras/editor/snacks_picker.lua
+n	<leader>sp	global		Search for Plugin Spec	plugins/extras/editor/snacks_picker.lua
+n	<leader>sw	global		Visual selection or word (Root Dir)	plugins/extras/editor/snacks_picker.lua
+x	<leader>sw	global		Visual selection or word (Root Dir)	plugins/extras/editor/snacks_picker.lua
+n	<leader>sW	global		Visual selection or word (cwd)	plugins/extras/editor/snacks_picker.lua
+x	<leader>sW	global		Visual selection or word (cwd)	plugins/extras/editor/snacks_picker.lua
+n	<leader>sa	global		Autocmds	plugins/extras/editor/snacks_picker.lua
+n	<leader>sc	global		Command History	plugins/extras/editor/snacks_picker.lua
+n	<leader>sC	global		Commands	plugins/extras/editor/snacks_picker.lua
+n	<leader>sd	global		Diagnostics	plugins/extras/editor/snacks_picker.lua
+n	<leader>sD	global		Buffer Diagnostics	plugins/extras/editor/snacks_picker.lua
+n	<leader>sh	global		Help Pages	plugins/extras/editor/snacks_picker.lua
+n	<leader>sH	global		Highlights	plugins/extras/editor/snacks_picker.lua
+n	<leader>si	global		Icons	plugins/extras/editor/snacks_picker.lua
+n	<leader>sj	global		Jumps	plugins/extras/editor/snacks_picker.lua
+n	<leader>sk	global		Keymaps	plugins/extras/editor/snacks_picker.lua
+n	<leader>sl	global		Location List	plugins/extras/editor/snacks_picker.lua
+n	<leader>sM	global		Man Pages	plugins/extras/editor/snacks_picker.lua
+n	<leader>sm	global		Marks	plugins/extras/editor/snacks_picker.lua
+n	<leader>sR	global		Resume	plugins/extras/editor/snacks_picker.lua
+n	<leader>sq	global		Quickfix List	plugins/extras/editor/snacks_picker.lua
+n	<leader>su	global		Undotree	plugins/extras/editor/snacks_picker.lua
+n	<leader>uC	global		Colorschemes	plugins/extras/editor/snacks_picker.lua
+n	<leader>ss	lsp	documentSymbol	LSP Symbols	plugins/extras/editor/snacks_picker.lua
+n	<leader>sS	lsp	workspace/symbols	LSP Workspace Symbols	plugins/extras/editor/snacks_picker.lua
+n	gai	lsp	callHierarchy/incomingCalls	C[a]lls Incoming	plugins/extras/editor/snacks_picker.lua
+n	gao	lsp	callHierarchy/outgoingCalls	C[a]lls Outgoing	plugins/extras/editor/snacks_picker.lua
+n	<leader>e	global		Explorer Snacks (root dir)	plugins/extras/editor/snacks_explorer.lua
+n	<leader>E	global		Explorer Snacks (cwd)	plugins/extras/editor/snacks_explorer.lua
+n	<leader>sr	global		Search and Replace	plugins/editor.lua
+x	<leader>sr	global		Search and Replace	plugins/editor.lua
+n	<leader>?	global		Buffer Keymaps (which-key)	plugins/editor.lua
+n	<c-w><space>	global		Window Hydra Mode (which-key)	plugins/editor.lua
+n	<leader>fe	global		Explorer Snacks (root dir)	plugins/extras/editor/snacks_explorer.lua
+n	<leader>fE	global		Explorer Snacks (cwd)	plugins/extras/editor/snacks_explorer.lua
+n	<leader>cF	global		Format Injected Langs	plugins/formatting.lua
+x	<leader>cF	global		Format Injected Langs	plugins/formatting.lua
+n	<leader>up	global		Toggle Auto Pairs	plugins/coding.lua
+n	<leader>co	lsp	codeAction	Organize Imports	plugins/lsp/init.lua
+n	]]	lsp	documentHighlight	Next Reference	plugins/lsp/init.lua
+n	[[	lsp	documentHighlight	Prev Reference	plugins/lsp/init.lua
+n	<a-n>	lsp	documentHighlight	Next Reference	plugins/lsp/init.lua
+n	<a-p>	lsp	documentHighlight	Prev Reference	plugins/lsp/init.lua

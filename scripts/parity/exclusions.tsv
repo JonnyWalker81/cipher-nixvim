@@ -1,0 +1,18 @@
+mode	lhs	reason
+n	<leader>l	opens the lazy.nvim UI and Nix manages plugins here
+n	<leader>L	shows the LazyVim changelog
+n	<leader>sp	searches lazy.nvim plugin specs
+n	<leader>fc	finds files in the editable config dir and this config lives in the Nix store
+n	<leader>sn	noice.nvim is not used
+n	<leader>snl	noice.nvim is not used
+n	<leader>snh	noice.nvim is not used
+n	<leader>sna	noice.nvim is not used
+n	<leader>snd	noice.nvim is not used
+n	<leader>snt	noice.nvim is not used
+c	<S-Enter>	noice.nvim is not used
+i	<c-f>	noice.nvim LSP doc scrolling
+n	<c-f>	noice.nvim LSP doc scrolling
+s	<c-f>	noice.nvim LSP doc scrolling
+i	<c-b>	noice.nvim LSP doc scrolling
+n	<c-b>	noice.nvim LSP doc scrolling
+s	<c-b>	noice.nvim LSP doc scrolling
