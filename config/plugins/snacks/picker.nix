@@ -7,6 +7,10 @@ let
   # Like LazyVim.pick: `pick` opens in the project root, `pickCwd` where Neovim is.
   pick = source: fn ''Snacks.picker.pick("${source}", { cwd = ${root} })'';
   pickCwd = source: fn ''Snacks.picker.pick("${source}")'';
+  # Special buffers such as oil and terminals have no directory on disk, so they fall back to cwd.
+  pickFileDir =
+    source:
+    fn ''Snacks.picker.pick("${source}", { cwd = vim.bo.buftype == "" and vim.fn.expand("%:p:h") or nil })'';
   picker = source: fn "Snacks.picker.${source}()";
   pickerWith = source: opts: fn "Snacks.picker.${source}(${opts})";
 
@@ -47,7 +51,6 @@ let
     (map "n" "<leader>sa" (picker "autocmds") { desc = "Autocmds"; })
     (map "n" "<leader>sc" (picker "command_history") { desc = "Command History"; })
     (map "n" "<leader>sC" (picker "commands") { desc = "Commands"; })
-    (map "n" "<leader>sd" (picker "diagnostics") { desc = "Diagnostics"; })
     (map "n" "<leader>sD" (picker "diagnostics_buffer") { desc = "Buffer Diagnostics"; })
     (map "n" "<leader>sh" (picker "help") { desc = "Help Pages"; })
     (map "n" "<leader>sH" (picker "highlights") { desc = "Highlights"; })
@@ -77,6 +80,9 @@ let
   };
 
   own = [
+    (map "n" "<leader>fd" (pickFileDir "files") { desc = "Find Files (File Dir)"; })
+    (map "n" "<leader>sd" (pickFileDir "grep") { desc = "Grep (File Dir)"; })
+    (map "n" "<leader>xd" (picker "diagnostics") { desc = "Diagnostics (Picker)"; })
     (map "n" "<leader>fO" (picker "smart") { desc = "Find Smart (Frecency)"; })
     (map "n" "<leader>fS" (pickerWith "spelling" ''{ layout = { preset = "select" } }'') {
       desc = "Find spelling suggestions";

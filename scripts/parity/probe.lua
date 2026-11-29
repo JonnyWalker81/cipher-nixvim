@@ -214,6 +214,9 @@ local DESCRIPTIONS = {
   { "n", "<leader>e", "Explorer" },
   { "n", "<leader>gg", "Neogit" },
   { "n", "<leader>gz", "Lazygit" },
+  { "n", "<leader>sd", "Grep (File Dir)" },
+  { "n", "<leader>fd", "Find Files (File Dir)" },
+  { "n", "<leader>xd", "Diagnostics" },
   { "n", "<leader>qs", "Session" },
   { "n", "<leader>ac", "Claude" },
 }
