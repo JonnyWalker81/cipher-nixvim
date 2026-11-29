@@ -103,7 +103,7 @@ let
     (map "n" "]w" (diagnosticGoto "1" "WARN") { desc = "Next Warning"; })
     (map "n" "[w" (diagnosticGoto "-1" "WARN") { desc = "Prev Warning"; })
 
-    (map "n" "<leader>gg" (fn "Snacks.lazygit({ cwd = ${root}.git() })") { desc = "Lazygit (Root Dir)"; })
+    (map "n" "<leader>gz" (fn "Snacks.lazygit({ cwd = ${root}.git() })") { desc = "Lazygit (Root Dir)"; })
     (map "n" "<leader>gG" (fn "Snacks.lazygit()") { desc = "Lazygit (cwd)"; })
     (map "n" "<leader>gL" (fn "Snacks.picker.git_log()") { desc = "Git Log (cwd)"; })
     (map "n" "<leader>gb" (fn "Snacks.picker.git_log_line()") { desc = "Git Blame Line"; })

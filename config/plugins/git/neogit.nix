@@ -15,7 +15,7 @@
         settings = {
           cmd = [ "Neogit" ];
           keys = [
-            { __unkeyed-1 = "<leader>gn"; desc = "Neogit"; }
+            { __unkeyed-1 = "<leader>gg"; desc = "Neogit"; }
           ];
         };
       };
@@ -25,7 +25,7 @@
   keymaps = [
     {
       mode = "n";
-      key = "<leader>gn";
+      key = "<leader>gg";
       action = ":Neogit<CR>";
       options = {
         silent = true;

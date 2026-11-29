@@ -212,7 +212,8 @@ local DESCRIPTIONS = {
   { "n", "<leader>sr", "Replace" },
   { "n", "<leader>ff", "Find Files" },
   { "n", "<leader>e", "Explorer" },
-  { "n", "<leader>gg", "Lazygit" },
+  { "n", "<leader>gg", "Neogit" },
+  { "n", "<leader>gz", "Lazygit" },
   { "n", "<leader>qs", "Session" },
   { "n", "<leader>ac", "Claude" },
 }
