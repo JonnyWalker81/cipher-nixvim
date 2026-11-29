@@ -358,6 +358,16 @@ local function check_lsp(spec, excluded)
   check("behavior", "LSP buffer folds by expression", vim.wo.foldmethod == "expr", vim.wo.foldmethod)
   check_format(buf, main)
 
+  local nested = edit(work .. "/proj/svc/main.go")
+  local nested_client = wait_for_client(nested, "gopls", 30000)
+  local svc = vim.uv.fs_realpath(work .. "/proj/svc")
+  if nested_client and vim.uv.fs_realpath(nested_client.root_dir or "") == svc then
+    local nested_root = require("cipher.root").get({ buf = nested })
+    check("behavior", "root.get prefers the repo root over a nested LSP workspace", vim.uv.fs_realpath(nested_root or "") == want, ("want %s got %s"):format(want, tostring(nested_root)))
+  else
+    record("behavior", "root.get prefers the repo root over a nested LSP workspace", "INCONCLUSIVE", "gopls did not root itself at the nested module")
+  end
+
   local notes = edit(work .. "/proj/notes.txt")
   local typos = wait_for_client(notes, "typos_lsp", 15000)
   if not typos then

@@ -18,6 +18,9 @@ git -C "$work/proj" init -q
 printf 'module probe\n\ngo 1.22\n' >"$work/proj/go.mod"
 printf 'package main\n\nfunc main() {}\n' >"$work/proj/main.go"
 printf 'plain notes\n' >"$work/proj/notes.txt"
+mkdir -p "$work/proj/svc"
+printf 'module probe/svc\n\ngo 1.22\n' >"$work/proj/svc/go.mod"
+printf 'package main\n\nfunc main() {}\n' >"$work/proj/svc/main.go"
 
 status=0
 # claudecode.nvim writes its IDE lock file under CLAUDE_CONFIG_DIR when it loads.
