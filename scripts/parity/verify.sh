@@ -20,7 +20,9 @@ printf 'package main\n\nfunc main() {}\n' >"$work/proj/main.go"
 printf 'plain notes\n' >"$work/proj/notes.txt"
 
 status=0
+# claudecode.nvim writes its IDE lock file under CLAUDE_CONFIG_DIR when it loads.
 (cd "$work" && XDG_STATE_HOME="$work/state" XDG_DATA_HOME="$work/data" XDG_CACHE_HOME="$work/cache" \
+  CLAUDE_CONFIG_DIR="$work/claude" \
   PARITY_DIR="$repo/scripts/parity" PARITY_WORK="$work" PARITY_OUT="$results" \
   timeout 180 "$nvim_pkg/bin/nvim" --headless -c "luafile $repo/scripts/parity/probe.lua") || status=$?
 

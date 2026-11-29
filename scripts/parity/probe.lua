@@ -260,7 +260,9 @@ local function check_lsp_keys(spec, excluded, buf)
       if excluded[id] then
         record("lsp-key", id, "EXCLUDED", excluded[id])
       elseif not supports(buf, row.has) then
-        record("lsp-key", id, "INCONCLUSIVE", "no attached client supports " .. row.has)
+        cache[row.mode] = cache[row.mode] or buffer_maps(buf, row.mode)
+        local absent = cache[row.mode][keycode(row.lhs)] == nil and global_maps(row.mode)[keycode(row.lhs)] == nil
+        check("lsp-key", id .. " absent without " .. row.has, absent, "mapped although no attached client supports it")
       else
         cache[row.mode] = cache[row.mode] or buffer_maps(buf, row.mode)
         local mapped = cache[row.mode][keycode(row.lhs)] ~= nil
