@@ -217,6 +217,7 @@ local DESCRIPTIONS = {
   { "n", "<leader>sd", "Grep (File Dir)" },
   { "n", "<leader>fd", "Find Files (File Dir)" },
   { "n", "<leader>xd", "Diagnostics" },
+  { "n", "<leader>bb", "Buffers" },
   { "n", "<leader>qs", "Session" },
   { "n", "<leader>ac", "Claude" },
 }

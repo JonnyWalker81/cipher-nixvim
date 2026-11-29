@@ -45,7 +45,6 @@ let
     (map "v" "<A-j>" ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv" { desc = "Move Down"; })
     (map "v" "<A-k>" ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv" { desc = "Move Up"; })
 
-    (map "n" "<leader>bb" "<cmd>e #<cr>" { desc = "Switch to Other Buffer"; })
     (map "n" "<leader>`" "<cmd>e #<cr>" { desc = "Switch to Other Buffer"; })
     (map "n" "<leader>bd" (fn "Snacks.bufdelete()") { desc = "Delete Buffer"; })
     (map "n" "<leader>bo" (fn "Snacks.bufdelete.other()") { desc = "Delete Other Buffers"; })

@@ -12,7 +12,7 @@ The configuration is shaped like LazyVim. It has LazyVim's keys, options, autocm
 
 - Nix declares the configuration. Declare plugins, options, keymaps, autocmds, user commands, and which-key groups with nixvim options (`plugins.*`, `opts`, `globals`, `keymaps`, `autoCmd`, `autoGroups`, `userCommands`).
 - Lua only holds functions that must run inside the editor. Put them in `config/lua/cipher/<name>.lua`. A short one-off callback can stay inline as `__raw`.
-- LazyVim's default key wins a collision. When one of your own tools wants a LazyVim key, move the tool. The user reassigned two LazyVim keys. `<leader>gg` opens Neogit, and Lazygit at the project root is on `<leader>gz`. `<leader>sd` greps from the current file's directory, and the diagnostics picker is on `<leader>xd`.
+- LazyVim's default key wins a collision. When one of your own tools wants a LazyVim key, move the tool. The user reassigned three LazyVim keys. `<leader>bb` opens the buffer picker, most recently viewed first, and `<leader>`` ` `` still switches to the other buffer. `<leader>gg` opens Neogit, and Lazygit at the project root is on `<leader>gz`. `<leader>sd` greps from the current file's directory, and the diagnostics picker is on `<leader>xd`.
 - Take a plugin from its nixvim module, `plugins.<name>`. If nixvim has no module, add `pkgs.vimPlugins.<name>` to `extraPlugins`. Do not add a flake input for a plugin.
 - Name an autocmd group `cipher_<name>` where LazyVim names it `lazyvim_<name>`.
 - To remove a plugin, remove its file, its import, and every reference to it.

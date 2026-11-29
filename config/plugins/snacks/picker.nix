@@ -80,6 +80,10 @@ let
   };
 
   own = [
+    # The current buffer is left out so that Enter jumps to the previous one.
+    (map "n" "<leader>bb" (pickerWith "buffers" "{ sort_lastused = true, current = false }") {
+      desc = "Buffers (Most Recent First)";
+    })
     (map "n" "<leader>fd" (pickFileDir "files") { desc = "Find Files (File Dir)"; })
     (map "n" "<leader>sd" (pickFileDir "grep") { desc = "Grep (File Dir)"; })
     (map "n" "<leader>xd" (picker "diagnostics") { desc = "Diagnostics (Picker)"; })
