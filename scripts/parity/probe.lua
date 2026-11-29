@@ -204,6 +204,8 @@ local function check_modules()
   end
   check("module-absent", "undotree", vim.fn.exists(":UndotreeToggle") == 0, "command still defined")
   check("module-absent", "mini.basics", _G.MiniBasics == nil, "still set up")
+  check("module-absent", "mini.bracketed", _G.MiniBracketed == nil, "still set up")
+  check("module-present", "mini.pairs is set up", _G.MiniPairs ~= nil, "loadable but setup() never ran")
 end
 
 local function check_global_keys(spec, excluded)
@@ -254,8 +256,12 @@ local function check_autocmds()
   vim.api.nvim_buf_set_lines(0, 0, -1, false, { "return 1" })
   local ok, err = pcall(vim.cmd.write)
   check("behavior", "save creates missing parent dirs", ok and vim.uv.fs_stat(nested) ~= nil, err)
+  for _, mode in ipairs({ "n", "x" }) do
+    check("behavior", mode .. " <localleader>r runs Lua in Lua buffers", buffer_maps(0, mode)[keycode("<localleader>r")] ~= nil, "")
+  end
 
   vim.cmd.help("help")
+  vim.wait(300)
   check("behavior", "q closes help", buffer_maps(0, "n")["q"] ~= nil, "no buffer-local q in help")
   vim.cmd.close()
 end

@@ -16,3 +16,5 @@ s	<c-f>	noice.nvim LSP doc scrolling
 i	<c-b>	noice.nvim LSP doc scrolling
 n	<c-b>	noice.nvim LSP doc scrolling
 s	<c-b>	noice.nvim LSP doc scrolling
+n	<localleader>r	buffer-local to Lua files upstream, checked as a behavior row
+x	<localleader>r	buffer-local to Lua files upstream, checked as a behavior row
