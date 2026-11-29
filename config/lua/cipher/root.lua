@@ -9,7 +9,7 @@ local M = setmetatable({}, {
 ---@alias cipher.RootSpec string|string[]|cipher.RootFn
 
 ---@type cipher.RootSpec[]
-M.spec = { "lsp", { ".git", "lua" }, "cwd" }
+M.spec = { { ".git" }, "lsp", "cwd" }
 
 M.detectors = {}
 
@@ -151,8 +151,7 @@ function M.info()
   return roots[1] and roots[1].paths[1] or vim.uv.cwd()
 end
 
--- Tries, in order: LSP workspace folders and root_dir, the root pattern of
--- the buffer's file, then cwd.
+-- Tries each entry of `vim.g.root_spec` in order and returns the first hit.
 ---@param opts? { buf?: number }
 ---@return string
 function M.get(opts)

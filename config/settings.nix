@@ -7,12 +7,11 @@
     maplocalleader = "\\";
     autoformat = true;
     markdown_recommended_style = 0;
+    # LazyVim tries the LSP workspace first. In a monorepo that is the subpackage
+    # holding the nearest go.mod or tsconfig, not the repository.
     root_spec = [
+      [ ".git" ]
       "lsp"
-      [
-        ".git"
-        "lua"
-      ]
       "cwd"
     ];
     root_lsp_ignore = [ "copilot" ];

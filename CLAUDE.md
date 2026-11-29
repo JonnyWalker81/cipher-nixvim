@@ -44,7 +44,7 @@ Each module ports the LazyVim file named in its first line. `config/cipher.nix` 
 
 | Module | Holds | Called from |
 |---|---|---|
-| `cipher.root` | Project root detection: LSP workspace folders, then `.git` or `lua`, then cwd | `config/keymaps.nix`, the pickers, the explorer, lualine |
+| `cipher.root` | Project root detection: the git repository, then LSP workspace folders, then cwd. LazyVim puts the LSP workspace first, and `vim.g.root_spec` in `config/settings.nix` reorders it | `config/keymaps.nix`, the pickers, the explorer, lualine |
 | `cipher.format` | `enabled`, `toggle`, `enable`, `format`, `formatexpr`. Reads `vim.g.autoformat` and `vim.b.autoformat` | The `BufWritePre` autocmd in `config/cipher.nix`, `<leader>cf`, `<leader>uf` |
 | `cipher.lsp` | `setup` sets each LSP key only in buffers where a client supports the methods in `has`. Also inlay hints, folds, code actions, and peek | `config/plugins/lsp/keymaps.nix` |
 | `cipher.lint` | Debounced nvim-lint run | `config/plugins/lsp/lint.nix` |
