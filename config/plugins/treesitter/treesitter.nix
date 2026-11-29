@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, ... }:
 {
   plugins = {
     treesitter = {
@@ -61,13 +61,4 @@
       end,
     })
   '';
-
-  keymaps = lib.mkIf config.plugins.treesitter-context.enable [
-    {
-      mode = "n";
-      key = "<leader>uT";
-      action = "<cmd>TSContextToggle<cr>";
-      options.desc = "Treesitter Context toggle";
-    }
-  ];
 }

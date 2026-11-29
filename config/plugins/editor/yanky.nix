@@ -10,9 +10,13 @@
         settings = {
           keys = lib.mkIf config.plugins.lz-n.enable [
             {
-              __unkeyed-1 = "<leader>fy";
+              __unkeyed-1 = "<leader>p";
               __unkeyed-2 = "<cmd>lua Snacks.picker.yanky()<cr>";
-              desc = "Paste from yanky";
+              mode = [
+                "n"
+                "x"
+              ];
+              desc = "Open Yank History";
             }
             {
               __unkeyed-1 = "y";

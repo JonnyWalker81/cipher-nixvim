@@ -48,7 +48,7 @@
   keymaps = [
     {
       mode = "n";
-      key = "<leader>uc";
+      key = "<leader>uM";
       action = "<cmd>lua require('minty.huefy').open()<cr>";
       options.desc = "Minty Color Picker";
     }

@@ -58,12 +58,6 @@
         stop_after_first = true;
       };
 
-      # SQL
-      sql = [ "sql_formatter" ];
-
-      # Docker
-      dockerfile = [ "dockerfile-language-server" ];
-
       # Make
       make = [ "trim_whitespace" ];
       cmake = [ "cmake_format" ];
@@ -129,12 +123,6 @@
           stdin = true;
         };
         
-        sql_formatter = {
-          command = "${pkgs.sql-formatter}/bin/sql-formatter";
-          args = [ "--language" "postgresql" ];
-          stdin = true;
-        };
-        
         taplo = {
           command = "${pkgs.taplo}/bin/taplo";
           args = [ "format" "-" ];
@@ -161,25 +149,4 @@
       }
     ];
   };
-  
-  # Add packages needed for formatters
-  extraPackages = with pkgs; [
-    # C/C++
-    clang-tools
-    
-    # Python
-    ruff
-    black
-    
-    # Web
-    prettier
-    prettierd
-    
-    # Others
-    stylua
-    xmlformat
-    taplo
-    cmake-format
-    sql-formatter
-  ];
 }

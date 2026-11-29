@@ -46,7 +46,6 @@
     ./lsp/trouble.nix
     ./lsp/lsp.nix
     ./lsp/conform.nix
-    ./lsp/native-lsp-ui.nix
 
     ./lang/go.nix
     ./lang/hcl.nix

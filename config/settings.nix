@@ -7,6 +7,15 @@
     maplocalleader = "\\";
     autoformat = true;
     markdown_recommended_style = 0;
+    root_spec = [
+      "lsp"
+      [
+        ".git"
+        "lua"
+      ]
+      "cwd"
+    ];
+    root_lsp_ignore = [ "copilot" ];
   };
 
   clipboard = {
@@ -35,6 +44,7 @@
     foldlevel = 99;
     foldmethod = "indent";
     foldtext = "";
+    formatexpr = "v:lua.require'cipher.format'.formatexpr()";
     formatoptions = "jcroqlnt";
     grepformat = "%f:%l:%c:%m";
     grepprg = "rg --vimgrep";

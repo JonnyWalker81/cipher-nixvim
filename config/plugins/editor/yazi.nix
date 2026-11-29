@@ -1,15 +1,12 @@
+{ keymap, ... }:
+let
+  inherit (keymap) map;
+in
 {
   plugins.yazi.enable = true;
 
   keymaps = [
-    {
-      mode = "n";
-      key = "<leader>e";
-      action = "<cmd>Yazi toggle<cr>";
-      options = {
-        desc = "Yazi toggle";
-        silent = true;
-      };
-    }
+    (map "n" "<leader>fy" "<cmd>Yazi<cr>" { desc = "Yazi (current file)"; })
+    (map "n" "<leader>fY" "<cmd>Yazi cwd<cr>" { desc = "Yazi (cwd)"; })
   ];
 }

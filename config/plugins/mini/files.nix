@@ -22,19 +22,19 @@ in
   keymaps = lib.mkIf (config.plugins.mini.enable && lib.hasAttr "files" config.plugins.mini.modules) [
     {
       mode = "n";
-      key = "-";
-      action = ":lua  MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>";
+      key = "<leader>fm";
+      action.__raw = "function() MiniFiles.open(vim.api.nvim_buf_get_name(0), true) end";
       options = {
-        desc = "Open file explorer cwd";
+        desc = "Open mini.files (Directory of Current File)";
         silent = true;
       };
     }
     {
       mode = "n";
-      key = "_";
-      action = ":lua  MiniFiles.open()<CR>";
+      key = "<leader>fM";
+      action.__raw = "function() MiniFiles.open(vim.uv.cwd(), true) end";
       options = {
-        desc = "Open file explorer";
+        desc = "Open mini.files (cwd)";
         silent = true;
       };
     }

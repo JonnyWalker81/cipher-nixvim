@@ -3,9 +3,11 @@
   imports = [
     ./bigfile.nix
     ./bufdelete.nix
+    ./explorer.nix
     ./lazygit.nix
     ./picker.nix
     ./scratch.nix
+    ./terminal.nix
     ./zen.nix
   ];
 
@@ -22,7 +24,6 @@
       image.enabled = true;
       input.enabled = true;
       notifier.enabled = true;
-      terminal.enabled = true;
       statuscolumn = {
         enabled = true;
 

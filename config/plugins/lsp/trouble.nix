@@ -64,18 +64,18 @@
     }
     {
       mode = "n";
-      key = "<leader>us";
+      key = "<leader>cs";
       action = "<cmd>Trouble symbols toggle focus=false<cr>";
       options = {
-        desc = "Symbols toggle";
+        desc = "Symbols (Trouble)";
       };
     }
     {
       mode = "n";
-      key = "<leader>xl";
+      key = "<leader>cS";
       action = "<cmd>Trouble lsp toggle focus=false win.position=right<cr>";
       options = {
-        desc = "LSP Definitions / references / ... toggle";
+        desc = "LSP references/definitions/... (Trouble)";
       };
     }
     {

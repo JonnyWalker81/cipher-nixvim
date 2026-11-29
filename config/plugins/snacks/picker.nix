@@ -1,310 +1,127 @@
-{
-  config,
-  lib,
-  ...
-}:
-{
-  plugins = {
-    snacks = {
-      enable = true;
+{ keymap, ... }:
+let
+  inherit (keymap) map fn;
 
-      settings = {
-        picker = {
-          ui_select = true;
-          layouts.default.__raw = ''
-            {
-              reverse = true,
-              layout = {
-                box = "horizontal",
-                backdrop = true,
-                width = 0.8,
-                height = 0.9,
-                border = "none",
-                {
-                  box = "vertical",
-                  { win = "list", title = " Results ", title_pos = "center", border = "rounded" },
-                  { win = "input", height = 1, border = "rounded", title = "{title} {live} {flags}", title_pos = "center" },
-                },
-                {
-                  win = "preview",
-                  title = "{preview:Preview}",
-                  width = 0.45,
-                  border = "rounded",
-                  title_pos = "center",
-                },
-              },
-            }
-          '';
-          matcher = {
-            frecency = true;
-          };
-        };
-      };
+  root = ''require("cipher.root").get()'';
+
+  # Like LazyVim.pick: `pick` opens in the project root, `pickCwd` where Neovim is.
+  pick = source: fn ''Snacks.picker.pick("${source}", { cwd = ${root} })'';
+  pickCwd = source: fn ''Snacks.picker.pick("${source}")'';
+  picker = source: fn "Snacks.picker.${source}()";
+  pickerWith = source: opts: fn "Snacks.picker.${source}(${opts})";
+
+  lazyvim = [
+    (map "n" "<leader>," (picker "buffers") { desc = "Buffers"; })
+    (map "n" "<leader>/" (pick "grep") { desc = "Grep (Root Dir)"; })
+    (map "n" "<leader>:" (picker "command_history") { desc = "Command History"; })
+    (map "n" "<leader><space>" (pick "files") { desc = "Find Files (Root Dir)"; })
+    (map "n" "<leader>n" (picker "notifications") { desc = "Notification History"; })
+
+    (map "n" "<leader>fb" (picker "buffers") { desc = "Buffers"; })
+    (map "n" "<leader>fB" (pickerWith "buffers" "{ hidden = true, nofile = true }") { desc = "Buffers (all)"; })
+    (map "n" "<leader>ff" (pick "files") { desc = "Find Files (Root Dir)"; })
+    (map "n" "<leader>fF" (pickCwd "files") { desc = "Find Files (cwd)"; })
+    (map "n" "<leader>fg" (picker "git_files") { desc = "Find Files (git-files)"; })
+    (map "n" "<leader>fr" (pick "recent") { desc = "Recent"; })
+    (map "n" "<leader>fR" (pickerWith "recent" "{ filter = { cwd = true } }") { desc = "Recent (cwd)"; })
+    (map "n" "<leader>fp" (picker "projects") { desc = "Projects"; })
+
+    (map "n" "<leader>gd" (picker "git_diff") { desc = "Git Diff (hunks)"; })
+    (map "n" "<leader>gD" (pickerWith "git_diff" ''{ base = "origin", group = true }'') { desc = "Git Diff (origin)"; })
+    (map "n" "<leader>gs" (picker "git_status") { desc = "Git Status"; })
+    (map "n" "<leader>gS" (picker "git_stash") { desc = "Git Stash"; })
+    (map "n" "<leader>gi" (picker "gh_issue") { desc = "GitHub Issues (open)"; })
+    (map "n" "<leader>gI" (pickerWith "gh_issue" ''{ state = "all" }'') { desc = "GitHub Issues (all)"; })
+    (map "n" "<leader>gp" (picker "gh_pr") { desc = "GitHub Pull Requests (open)"; })
+    (map "n" "<leader>gP" (pickerWith "gh_pr" ''{ state = "all" }'') { desc = "GitHub Pull Requests (all)"; })
+
+    (map "n" "<leader>sb" (picker "lines") { desc = "Buffer Lines"; })
+    (map "n" "<leader>sB" (picker "grep_buffers") { desc = "Grep Open Buffers"; })
+    (map "n" "<leader>sg" (pick "grep") { desc = "Grep (Root Dir)"; })
+    (map "n" "<leader>sG" (pickCwd "grep") { desc = "Grep (cwd)"; })
+    (map [ "n" "x" ] "<leader>sw" (pick "grep_word") { desc = "Visual selection or word (Root Dir)"; })
+    (map [ "n" "x" ] "<leader>sW" (pickCwd "grep_word") { desc = "Visual selection or word (cwd)"; })
+
+    (map "n" "<leader>s\"" (picker "registers") { desc = "Registers"; })
+    (map "n" "<leader>s/" (picker "search_history") { desc = "Search History"; })
+    (map "n" "<leader>sa" (picker "autocmds") { desc = "Autocmds"; })
+    (map "n" "<leader>sc" (picker "command_history") { desc = "Command History"; })
+    (map "n" "<leader>sC" (picker "commands") { desc = "Commands"; })
+    (map "n" "<leader>sd" (picker "diagnostics") { desc = "Diagnostics"; })
+    (map "n" "<leader>sD" (picker "diagnostics_buffer") { desc = "Buffer Diagnostics"; })
+    (map "n" "<leader>sh" (picker "help") { desc = "Help Pages"; })
+    (map "n" "<leader>sH" (picker "highlights") { desc = "Highlights"; })
+    (map "n" "<leader>si" (picker "icons") { desc = "Icons"; })
+    (map "n" "<leader>sj" (picker "jumps") { desc = "Jumps"; })
+    (map "n" "<leader>sk" (picker "keymaps") { desc = "Keymaps"; })
+    (map "n" "<leader>sl" (picker "loclist") { desc = "Location List"; })
+    (map "n" "<leader>sM" (picker "man") { desc = "Man Pages"; })
+    (map "n" "<leader>sm" (picker "marks") { desc = "Marks"; })
+    (map "n" "<leader>sR" (picker "resume") { desc = "Resume"; })
+    (map "n" "<leader>sq" (picker "qflist") { desc = "Quickfix List"; })
+    (map "n" "<leader>su" (picker "undo") { desc = "Undotree"; })
+    (map "n" "<leader>st" (picker "todo_comments") { desc = "Todo"; })
+    (map "n" "<leader>sT" (pickerWith "todo_comments" ''{ keywords = { "TODO", "FIX", "FIXME" } }'') {
+      desc = "Todo/Fix/Fixme";
+    })
+
+    (map "n" "<leader>uC" (picker "colorschemes") { desc = "Colorschemes"; })
+  ];
+
+  own = [
+    (map "n" "<leader>fO" (picker "smart") { desc = "Find Smart (Frecency)"; })
+    (map "n" "<leader>fS" (pickerWith "spelling" ''{ layout = { preset = "select" } }'') {
+      desc = "Find spelling suggestions";
+    })
+  ];
+in
+{
+  plugins.snacks.settings.picker = {
+    ui_select = true;
+    layouts.default.__raw = ''
+      {
+        reverse = true,
+        layout = {
+          box = "horizontal",
+          backdrop = true,
+          width = 0.8,
+          height = 0.9,
+          border = "none",
+          {
+            box = "vertical",
+            { win = "list", title = " Results ", title_pos = "center", border = "rounded" },
+            { win = "input", height = 1, border = "rounded", title = "{title} {live} {flags}", title_pos = "center" },
+          },
+          {
+            win = "preview",
+            title = "{preview:Preview}",
+            width = 0.45,
+            border = "rounded",
+            title_pos = "center",
+          },
+        },
+      }
+    '';
+    matcher = {
+      frecency = true;
     };
+
+    win.input.keys."<a-c>" = {
+      __unkeyed-1 = "toggle_cwd";
+      mode = [
+        "n"
+        "i"
+      ];
+    };
+    actions.toggle_cwd.__raw = ''
+      function(p)
+        local root = require("cipher.root").get({ buf = p.input.filter.current_buf })
+        local cwd = vim.fs.normalize(vim.uv.cwd() or ".")
+        p:set_cwd(p:cwd() == root and cwd or root)
+        p:find()
+      end
+    '';
   };
 
-  keymaps =
-    lib.mkIf (config.plugins.snacks.enable && lib.hasAttr "picker" config.plugins.snacks.settings)
-      (
-        [
-          {
-            mode = "n";
-            key = "<leader>fa";
-            action = ''<cmd>lua Snacks.picker.autocmds()<cr>'';
-            options = {
-              desc = "Find autocmds";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fc";
-            action = ''<cmd>lua Snacks.picker.commands()<cr>'';
-            options = {
-              desc = "Find commands";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fC";
-            action.__raw = ''
-              function()
-                require("snacks.picker").files {
-                  prompt_title = "Config Files",
-                  cwd = vim.fn.stdpath("config"),
-                }
-              end
-            '';
-            options = {
-              desc = "Find config files";
-              silent = true;
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fd";
-            action = ''<cmd>lua Snacks.picker.diagnostics_buffer()<cr>'';
-            options = {
-              desc = "Find buffer diagnostics";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fD";
-            action = ''<cmd>lua Snacks.picker.diagnostics()<cr>'';
-            options = {
-              desc = "Find workspace diagnostics";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fe";
-            action = ''<cmd>lua Snacks.explorer()<cr>'';
-            options = {
-              desc = "File Explorer";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fh";
-            action = ''<cmd>lua Snacks.picker.help()<cr>'';
-            options = {
-              desc = "Find help tags";
-            };
-          }
-          # NOTE: prefer the UI but is lot slower
-          {
-            mode = "n";
-            key = "<leader>fk";
-            action = ''<cmd>lua Snacks.picker.keymaps()<cr>'';
-            options = {
-              desc = "Find keymaps";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fO";
-            action = ''<cmd>lua Snacks.picker.smart()<cr>'';
-            options = {
-              desc = "Find Smart (Frecency)";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fp";
-            action = ''<cmd>lua Snacks.picker.projects()<cr>'';
-            options = {
-              desc = "Find projects";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fg";
-            action = ''<cmd>lua Snacks.picker.grep()<cr>'';
-            options = {
-              desc = "Live grep";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fs";
-            action = ''<cmd>lua Snacks.picker.lsp_symbols()<cr>'';
-            options = {
-              desc = "Find lsp document symbols";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fS";
-            action = ''<CMD>lua Snacks.picker.spelling({layout = { preset = "select" }})<CR>'';
-            options = {
-              desc = "Find spelling suggestions";
-            };
-          }
-          # Moved to todo-comments module since lazy loading wasn't working
-          (lib.mkIf (!config.plugins.todo-comments.lazyLoad.enable) {
-            mode = "n";
-            key = "<leader>ft";
-            action = ''<cmd>lua Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" }})<cr>'';
-            options = {
-              desc = "Find TODOs";
-            };
-          })
-          {
-            mode = "n";
-            key = "<leader>fT";
-            action = ''<cmd>lua Snacks.picker.colorschemes()<cr>'';
-            options = {
-              desc = "Find theme";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>f?";
-            action = ''<cmd>lua Snacks.picker.grep_buffers()<cr>'';
-            options = {
-              desc = "Fuzzy find in open buffers";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fu";
-            action = "<cmd>lua Snacks.picker.undo()<cr>";
-            options = {
-              desc = "Undo History";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>X";
-            action = ''<cmd>lua Snacks.profiler.toggle()<cr>'';
-            options = {
-              desc = "Toggle Neovim profiler";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>f'";
-            action = ''<cmd>lua Snacks.picker.marks()<cr>'';
-            options = {
-              desc = "Find marks";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>f/";
-            action = ''<cmd>lua Snacks.picker.lines()<cr>'';
-            options = {
-              desc = "Fuzzy find in current buffer";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>f<CR>";
-            action = ''<cmd>lua Snacks.picker.resume()<cr>'';
-            options = {
-              desc = "Resume find";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader><leader>";
-            action = ''<cmd>lua Snacks.picker.files({hidden = true})<cr>'';
-            options = {
-              desc = "Find files";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fm";
-            action = ''<cmd>lua Snacks.picker.man()<cr>'';
-            options = {
-              desc = "Find man pages";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fr";
-            action = ''<cmd>lua Snacks.picker.recent()<cr>'';
-            options = {
-              desc = "Find old files";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>fq";
-            action = ''<cmd>lua Snacks.picker.qflist()<cr>'';
-            options = {
-              desc = "Find quickfix";
-            };
-          }
-          {
-            mode = "n";
-            key = "gd";
-            action = ''<cmd>lua Snacks.picker.lsp_definitions()<cr>'';
-            options = {
-              desc = "Goto Definition";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>li";
-            action = ''<cmd>lua Snacks.picker.lsp_implementation()<cr>'';
-            options = {
-              desc = "Goto Implementation";
-            };
-          }
-          {
-            mode = "n";
-            key = "gD";
-            action = ''<cmd>lua Snacks.picker.lsp_references()<cr>'';
-            options = {
-              desc = "Find references";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>lt";
-            action = ''<cmd>lua Snacks.picker.lsp_type_definitions()<cr>'';
-            options = {
-              desc = "Goto Type Definition";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>/";
-            action = "<cmd>lua Snacks.picker.grep()<cr>";
-            options = {
-              desc = "Live grep";
-            };
-          }
-          {
-            mode = "n";
-            key = "<leader>gs";
-            action = ''<cmd>lua Snacks.picker.git_status()<cr>'';
-            options = {
-              desc = "Find git status";
-            };
-          }
-        ]
-      );
+  keymaps = lazyvim ++ own;
 }

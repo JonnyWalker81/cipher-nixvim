@@ -1,6 +1,5 @@
 {
   plugins = {
-    trim.enable = true;
     neoscroll = {
       enable = false;
       settings = {

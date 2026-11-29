@@ -20,7 +20,6 @@
       modules = {
         ai = { };
         align = { };
-        bracketed = { };
         icons = { };
         files = { };
         snippets = {

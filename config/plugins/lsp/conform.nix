@@ -2,40 +2,22 @@
 {
   plugins.conform-nvim = {
     enable = true;
-    settings = {
-      # default_format_opts.lsp_format = "prefer";
-      # format_on_save = {
-      #   lspFallback = true;
-      #   timeoutMs = 500;
-      # };
-      # format_after_save = {
-      #   timeoutMs = 500;
-      #   lspFallback = true;
-      # };
-      format_on_save = ''
-        function(bufnr)
-            local filetype = vim.bo[bufnr].filetype
-            if filetype == "html" then
-              return { timeoutMs = 1000, lspFallback = true }
-            else
-              return { timeoutMs = 500, lspFallback = true }
-            end
-          end
-      '';
 
-      format_after_save = ''
-        function(bufnr)
-            local filetype = vim.bo[bufnr].filetype
-            if filetype ~= "html" then
-              return { timeoutMs = 1000, lspFallback = true }
-            else
-              return { timeoutMs = 500, lspFallback = true }
-            end
-          end
-      '';
+    autoInstall = {
+      enable = true;
+      # lang/terraform.nix points the formatter at pkgs.terraform itself.
+      overrides.terraform_fmt = null;
+    };
+
+    settings = {
+      default_format_opts = {
+        timeout_ms = 3000;
+        async = false;
+        quiet = false;
+        lsp_format = "fallback";
+      };
 
       formatters_by_ft = {
-        # Use the "_" filetype to run formatters on filetypes that don't have other formatters configured.
         "_" = [
           "squeeze_blanks"
           "trim_whitespace"
@@ -43,21 +25,10 @@
         ];
 
         sql = [ "sql_formatter" ];
-
-        # html = {
-        #   __unkeyed-1 = "prettierd";
-        #   __unkeyed-2 = "prettier";
-        #   # timeout_ms = 500;
-        #   stop_after_first = true;
-        # };
-
-        # typescript = {
-        #   __unkeyed-1 = "prettierd";
-        #   __unkeyed-2 = "prettier";
-        #   stop_after_first = true;
-        # };
       };
+
       formatters = {
+        injected.options.ignore_errors = true;
         sql_formatter = {
           command = lib.getExe pkgs.sql-formatter;
           prepend_args = [
@@ -68,16 +39,6 @@
           ];
         };
       };
-      # formatters = {
-      #   _ = {
-      #     command = "${pkgs.gawk}/bin/gawk";
-      #   };
-      #   squeeze_blanks = {
-      #     command = lib.getExe' pkgs.coreutils "cat";
-      #   };
-      #   prettierd.command = lib.getExe pkgs.prettierd;
-      #   prettier.command = lib.getExe pkgs.nodePackages.prettier;
-      # };
     };
   };
 
@@ -115,6 +76,22 @@
   # opening line's tab indentation to every line of the output. Leading
   # whitespace inside these regions is non-semantic for formatted languages.
   extraConfigLua = ''
+    -- cipher.format formats on save through this entry, so conform's own
+    -- format_on_save and format_after_save stay unset.
+    require("cipher.format").register({
+      name = "conform.nvim",
+      priority = 100,
+      primary = true,
+      format = function(buf)
+        require("conform").format({ bufnr = buf })
+      end,
+      sources = function(buf)
+        return vim.tbl_map(function(formatter)
+          return formatter.name
+        end, require("conform").list_formatters(buf))
+      end,
+    })
+
     -- Multi-line Go raw strings that contain a treesitter-injected language
     -- (e.g. the SQL strings matched by our injections.scm). Returns a list of
     -- { open = row_with_opening_backtick, first = first_content_row,
@@ -218,19 +195,7 @@
     {
       mode = [
         "n"
-        "v"
-      ];
-      key = "<leader>cf";
-      action = "<cmd>lua require('conform').format()<cr>";
-      options = {
-        silent = true;
-        desc = "Format";
-      };
-    }
-    {
-      mode = [
-        "n"
-        "v"
+        "x"
       ];
       key = "<leader>cF";
       action = "<cmd>lua FormatEmbedded()<cr>";

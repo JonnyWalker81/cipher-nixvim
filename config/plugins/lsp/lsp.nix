@@ -1,12 +1,37 @@
+{ icons, lib, ... }:
 {
   imports = [
-    ./conform-additional.nix  # Additional formatter configuration
+    ./conform-additional.nix
+    ./keymaps.nix
+    ./lint.nix
   ];
+
+  diagnostic.settings = {
+    underline = true;
+    update_in_insert = false;
+    virtual_text = {
+      spacing = 4;
+      source = "if_many";
+      prefix = "●";
+    };
+    severity_sort = true;
+    signs.text = lib.nixvim.toRawKeys {
+      "vim.diagnostic.severity.ERROR" = icons.diagnostics.Error;
+      "vim.diagnostic.severity.WARN" = icons.diagnostics.Warning;
+      "vim.diagnostic.severity.HINT" = icons.diagnostics.Hint;
+      "vim.diagnostic.severity.INFO" = icons.diagnostics.Information;
+    };
+    float = {
+      border = "rounded";
+      source = true;
+      header = "";
+      prefix = "";
+    };
+  };
 
   plugins = {
     lsp = {
       enable = true;
-      inlayHints = false; # Disabled for performance - enable per-buffer with :lua vim.lsp.inlay_hint.enable(true)
       capabilities = ''
         capabilities = vim.tbl_deep_extend(
           "force",
@@ -30,6 +55,12 @@
                 lineFoldingOnly = true,
               },
             },
+            workspace = {
+              fileOperations = {
+                didRename = true,
+                willRename = true,
+              },
+            },
           }
         )
       '';
@@ -40,80 +71,11 @@
           init_options.diagnosticSeverity = "Hint";
         };
       };
-
-      keymaps.lspBuf = {
-        # "<c-k>" = "signature_help";
-        "gi" = "implementation";
-      };
     };
-    lint.enable = true;
 
     lsp-signature.enable = true;
     lsp-lines.enable = false; # Disabled for performance - uses virtual lines which redraw on cursor move
 
     lsp-format.enable = false;
-
-    # lsp.servers = {
-    #   ts_ls = {
-    #     enable = true;
-    #     autostart = true;
-    #     filetypes = [
-    #       "javascript"
-    #       "javascriptreact"
-    #       "typescript"
-    #       "typescriptreact"
-    #     ];
-    #     extraOptions = {
-    #       settings = {
-    #         javascript = {
-    #           inlayHints = {
-    #             includeInlayEnumMemberValueHints = true;
-    #             includeInlayFunctionLikeReturnTypeHints = true;
-    #             includeInlayFunctionParameterTypeHints = true;
-    #             includeInlayParameterNameHints = "all";
-    #             includeInlayParameterNameHintsWhenArgumentMatchesName = true;
-    #             includeInlayPropertyDeclarationTypeHints = true;
-    #             includeInlayVariableTypeHints = true;
-    #             includeInlayVariableTypeHintsWhenTypeMatchesName = true;
-    #           };
-    #         };
-    #         typescript = {
-    #           inlayHints = {
-    #             includeInlayEnumMemberValueHints = true;
-    #             includeInlayFunctionLikeReturnTypeHints = true;
-    #             includeInlayFunctionParameterTypeHints = true;
-    #             includeInlayParameterNameHints = "all";
-    #             includeInlayParameterNameHintsWhenArgumentMatchesName = true;
-    #             includeInlayPropertyDeclarationTypeHints = true;
-    #             includeInlayVariableTypeHints = true;
-    #             includeInlayVariableTypeHintsWhenTypeMatchesName = true;
-    #           };
-    #         };
-    #       };
-    #     };
-    #   };
-    #   eslint = {
-    #     enable = true;
-    #   };
-    # };
   };
-
-  keymaps = [
-    {
-      mode = "n";
-      key = "<leader>cl";
-      action = "<cmd>LspInfo<cr>";
-      options.desc = "Lsp Info";
-    }
-    {
-      mode = "n";
-      key = "<leader>lf";
-      action = ":lua vim.lsp.buf.format()<CR>";
-      #    lua = true;
-      options = {
-        silent = true;
-        desc = "Format";
-      };
-    }
-  ];
 }

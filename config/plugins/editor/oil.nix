@@ -1,17 +1,11 @@
-{ config, lib, ... }:
+{ keymap, ... }:
 {
   plugins.oil = {
     enable = true;
-    
+
     lazyLoad = {
       enable = true;
-      settings = {
-        cmd = [ "Oil" ];
-        keys = [
-          { __unkeyed-1 = "<leader>ff"; desc = "File explorer"; }
-          { __unkeyed-1 = "-"; desc = "Parent directory"; }
-        ];
-      };
+      settings.cmd = [ "Oil" ];
     };
 
     settings = {
@@ -25,14 +19,6 @@
   };
 
   keymaps = [
-    {
-      mode = "n";
-      key = "<leader>ff";
-      action = "<cmd>Oil<cr>";
-      options = {
-        desc = "Oil";
-        silent = true;
-      };
-    }
+    (keymap.map "n" "-" "<cmd>Oil<cr>" { desc = "Open parent directory"; })
   ];
 }
