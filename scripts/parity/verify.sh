@@ -9,7 +9,7 @@ host=${NIXNAME:-vm-aarch64-prl}
 results=${1:-${TMPDIR:-/tmp}/cipher-parity.tsv}
 
 nvim_pkg=$(cd "$nixos" && nix build ".#nixosConfigurations.$host.pkgs.nixvim" \
-  --override-input nixvim "path:$repo" --no-write-lock-file --no-link --print-out-paths)
+  --override-input nixvim "git+file://$repo" --no-write-lock-file --no-link --print-out-paths)
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
