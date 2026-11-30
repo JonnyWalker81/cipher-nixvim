@@ -1,0 +1,54 @@
+{ keymap, ... }:
+let
+  inherit (keymap) map;
+
+  close = {
+    mode = "n";
+    key = "q";
+    action = "<cmd>DiffviewClose<cr>";
+    description = "Close Diffview";
+  };
+in
+{
+  plugins.diffview = {
+    enable = true;
+
+    lazyLoad.settings.cmd = [
+      "DiffviewOpen"
+      "DiffviewFileHistory"
+      "DiffviewClose"
+      "DiffviewToggleFiles"
+      "DiffviewFocusFiles"
+      "DiffviewRefresh"
+      "DiffviewLog"
+    ];
+
+    settings = {
+      enhanced_diff_hl = true;
+      keymaps = {
+        file_panel = [ close ];
+        file_history_panel = [ close ];
+      };
+    };
+  };
+
+  plugins.which-key.settings.spec = [
+    {
+      __unkeyed-1 = "<leader>gv";
+      group = "review";
+    }
+  ];
+
+  keymaps = [
+    # --imply-local puts the working tree's files on the right-hand side, so
+    # the language server and every edit work in them.
+    (map "n" "<leader>gvb" "<cmd>DiffviewOpen origin/HEAD...HEAD --imply-local<cr>" {
+      desc = "Review Branch vs Base (Diffview)";
+    })
+    (map "n" "<leader>gvv" "<cmd>DiffviewOpen<cr>" { desc = "Review Uncommitted Changes (Diffview)"; })
+    (map "n" "<leader>gvf" "<cmd>DiffviewFileHistory %<cr>" { desc = "File History (Diffview)"; })
+    (map "x" "<leader>gvf" ":DiffviewFileHistory<cr>" { desc = "Range History (Diffview)"; })
+    (map "n" "<leader>gvF" "<cmd>DiffviewFileHistory<cr>" { desc = "Repo History (Diffview)"; })
+    (map "n" "<leader>gvq" "<cmd>DiffviewClose<cr>" { desc = "Close Diffview"; })
+  ];
+}

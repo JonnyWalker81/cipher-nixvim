@@ -72,6 +72,8 @@ The user's own tools sit on keys that LazyVim leaves free:
 | oil | `-` |
 | neogit | `<leader>gg`, in place of LazyVim's Lazygit |
 | Lazygit | `<leader>gz` at the project root, `<leader>gG` at the cwd |
+| octo | `<leader>gvp`, `<leader>gvP`, in the `<leader>gv` review group. LazyVim's octo extra uses `<leader>gp` and `<leader>gP`, which hold the Snacks GitHub pickers |
+| diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq` |
 | Snacks undo picker | `<leader>su` |
 | Find files from the current file's directory | `<leader>fd` |
 | Grep from the current file's directory | `<leader>sd`, in place of LazyVim's diagnostics picker |
