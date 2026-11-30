@@ -25,6 +25,25 @@ in
     (map "n" "<leader>gvP" "<cmd>Octo pr search<cr>" { desc = "Search Pull Requests (Octo)"; })
   ];
 
+  # A review's diff buffers are named octo://..., which gopls rejects with a
+  # JSON RPC parse error on every request. octo marks its left buffer nofile
+  # so that no language server attaches, but not its right one. This marks
+  # both as octo names them, which is before their filetype is detected.
+  autoGroups.cipher_octo_review_no_lsp.clear = true;
+
+  autoCmd = [
+    {
+      group = "cipher_octo_review_no_lsp";
+      event = "BufFilePost";
+      pattern = "octo://*/review/*/file/*";
+      callback.__raw = ''
+        function(event)
+          vim.bo[event.buf].buftype = "nofile"
+        end
+      '';
+    }
+  ];
+
   files."after/ftplugin/octo.lua".keymaps = [
     (map "i" "@" "@<C-x><C-o>" { buffer = true; })
     (map "i" "#" "#<C-x><C-o>" { buffer = true; })
