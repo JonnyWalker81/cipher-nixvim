@@ -46,6 +46,24 @@ in
         file_history_panel = [ close ];
       };
     };
+
+    # Diffview checks `git version` once per session. When that job comes back
+    # without its output, every Diffview command fails with "Not a repo" until
+    # Neovim restarts. This repeats the check, and has the next command check
+    # again if it still fails.
+    luaConfig.post = ''
+      local git = require("diffview.vcs.adapters.git").GitAdapter
+      local bootstrap = git.run_bootstrap
+      git.run_bootstrap = function()
+        for _ = 1, 3 do
+          bootstrap()
+          if git.bootstrap.ok then
+            return
+          end
+        end
+        git.bootstrap.done = false
+      end
+    '';
   };
 
   plugins.which-key.settings.spec = [
