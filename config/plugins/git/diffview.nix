@@ -8,6 +8,16 @@ let
     action = "<cmd>DiffviewClose<cr>";
     description = "Close Diffview";
   };
+
+  # Moving in the file panel opens the diff for the file the cursor lands on,
+  # as <tab> and <s-tab> do. The defaults only move the cursor.
+  select = key: direction: description: {
+    mode = "n";
+    inherit key description;
+    action.__raw = ''require("diffview.actions").select_${direction}_entry'';
+  };
+  next = key: select key "next" "Open the diff for the next file";
+  prev = key: select key "prev" "Open the diff for the previous file";
 in
 {
   plugins.diffview = {
@@ -26,7 +36,13 @@ in
     settings = {
       enhanced_diff_hl = true;
       keymaps = {
-        file_panel = [ close ];
+        file_panel = [
+          close
+          (next "j")
+          (next "<down>")
+          (prev "k")
+          (prev "<up>")
+        ];
         file_history_panel = [ close ];
       };
     };
