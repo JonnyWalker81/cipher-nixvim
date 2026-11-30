@@ -1,6 +1,6 @@
 { keymap, ... }:
 let
-  inherit (keymap) map;
+  inherit (keymap) map fn;
 
   close = {
     mode = "n";
@@ -49,6 +49,12 @@ in
     (map "n" "<leader>gvf" "<cmd>DiffviewFileHistory %<cr>" { desc = "File History (Diffview)"; })
     (map "x" "<leader>gvf" ":DiffviewFileHistory<cr>" { desc = "Range History (Diffview)"; })
     (map "n" "<leader>gvF" "<cmd>DiffviewFileHistory<cr>" { desc = "Repo History (Diffview)"; })
+    (map "n" "<leader>gvd" (fn ''require("cipher.pr").pick()'') {
+      desc = "Review Pull Request (Diffview)";
+    })
+    (map "n" "<leader>gvD" (fn ''require("cipher.pr").pick({ state = "all" })'') {
+      desc = "Review Pull Request, Any State (Diffview)";
+    })
     (map "n" "<leader>gvq" "<cmd>DiffviewClose<cr>" { desc = "Close Diffview"; })
   ];
 }

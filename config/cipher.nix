@@ -9,6 +9,7 @@ let
     "cmp"
     "lualine"
     "treesitter"
+    "pr"
   ];
 
   fn = args: body: lib.nixvim.mkRaw "function(${args}) ${body} end";

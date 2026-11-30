@@ -40,7 +40,7 @@ A file has no effect unless a chain of imports from `config/default.nix` reaches
 
 ## The `cipher.*` Lua modules
 
-Each module ports the LazyVim file named in its first line. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
+Each module ports the LazyVim file named in its first line, except `cipher.pr`, which is the user's own. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
 
 | Module | Holds | Called from |
 |---|---|---|
@@ -52,6 +52,7 @@ Each module ports the LazyVim file named in its first line. `config/cipher.nix` 
 | `cipher.cmp` | `map` builds the `<Tab>` chain from named actions. Supermaven registers `ai_accept` when it loads | `config/plugins/completion/blink.nix`, `config/plugins/ai/supermaven.nix` |
 | `cipher.lualine` | `root_dir` and `pretty_path` statusline components | `config/plugins/ui/lualine.nix` |
 | `cipher.treesitter` | Buffer-local move keys for nvim-treesitter-textobjects | `config/plugins/treesitter/treesitter-textobjects.nix` |
+| `cipher.pr` | `pick` opens the Snacks pull request picker. `diffview` fetches the chosen pull request and opens Diffview on it against its base branch | `config/plugins/git/diffview.nix` |
 
 ## Key scheme
 
@@ -73,7 +74,7 @@ The user's own tools sit on keys that LazyVim leaves free:
 | neogit | `<leader>gg`, in place of LazyVim's Lazygit |
 | Lazygit | `<leader>gz` at the project root, `<leader>gG` at the cwd |
 | octo | `<leader>gvp`, `<leader>gvP`, in the `<leader>gv` review group. LazyVim's octo extra uses `<leader>gp` and `<leader>gP`, which hold the Snacks GitHub pickers |
-| diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq` |
+| diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq`. `<leader>gvd` and `<leader>gvD` pick a GitHub pull request and open it in Diffview |
 | Snacks undo picker | `<leader>su` |
 | Find files from the current file's directory | `<leader>fd` |
 | Grep from the current file's directory | `<leader>sd`, in place of LazyVim's diagnostics picker |
