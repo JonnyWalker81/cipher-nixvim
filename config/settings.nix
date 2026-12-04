@@ -80,6 +80,9 @@
       # Maximum number of items to show in the popup menu (0 means "use available screen space")
       pumheight = 0;
 
+      # Auto-load project-local .nvim.lua / .nvimrc / .exrc when trusted.
+      # Use `:trust` on first encounter — see `:help 'exrc'`.
+      exrc = true;
     };
 
     extraConfigLua = ''
