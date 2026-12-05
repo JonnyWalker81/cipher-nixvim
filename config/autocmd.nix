@@ -149,6 +149,25 @@ let
         end
       '';
     }
+    # Source ./.nvim.lua from cwd on startup, bypassing the exrc/:trust prompt.
+    # Complements `exrc = true` in settings.nix for projects whose config has
+    # not been trust-registered. Errors are pcalled so a broken file surfaces
+    # as a notification rather than a startup abort.
+    {
+      group = "cipher_project_local";
+      event = "VimEnter";
+      callback.__raw = ''
+        function()
+          local cfg = vim.fn.getcwd() .. '/.nvim.lua'
+          if vim.fn.filereadable(cfg) == 1 then
+            local ok, err = pcall(vim.cmd, 'source ' .. vim.fn.fnameescape(cfg))
+            if not ok then
+              vim.notify('failed to source ' .. cfg .. ': ' .. tostring(err), vim.log.levels.WARN)
+            end
+          end
+        end
+      '';
+    }
   ];
 in
 {

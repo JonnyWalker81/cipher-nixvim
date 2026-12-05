@@ -101,6 +101,11 @@
     listchars = "tab:» ,trail:·,nbsp:␣,extends:›,precedes:‹";
     softtabstop = 2;
     swapfile = false;
+
+    # Auto-load project-local .nvim.lua / .nvimrc / .exrc when trusted.
+    # Use `:trust` on first encounter — see `:help 'exrc'`. The
+    # `cipher_project_local` autocmd in autocmd.nix is the trust-free fallback.
+    exrc = true;
   };
 
   extraConfigLua = ''
