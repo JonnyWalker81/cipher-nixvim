@@ -4,6 +4,7 @@
     vim_enter = { };
     indentscope = { };
     restore_cursor = { };
+    project_local = { };
   };
 
   autoCmd = [
@@ -45,6 +46,28 @@
         '';
       };
     }
+    ## Auto-source project-local .nvim.lua on startup (no :trust prompt).
+    ## Complements `exrc = true` for projects whose config hasn't been
+    ## trust-registered yet. Only runs when cwd has a .nvim.lua file.
+    {
+      group = "project_local";
+      event = [ "VimEnter" ];
+      pattern = "*";
+      callback = {
+        __raw = ''
+          function()
+            local cfg = vim.fn.getcwd() .. '/.nvim.lua'
+            if vim.fn.filereadable(cfg) == 1 then
+              local ok, err = pcall(vim.cmd, 'source ' .. vim.fn.fnameescape(cfg))
+              if not ok then
+                vim.notify('failed to source ' .. cfg .. ': ' .. tostring(err), vim.log.levels.WARN)
+              end
+            end
+          end
+        '';
+      };
+    }
+
     ## from NVChad https://nvchad.com/docs/recipes (this autocmd will restore the cursor position when opening a file)
     {
       group = "restore_cursor";
