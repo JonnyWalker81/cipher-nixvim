@@ -29,6 +29,28 @@ let
         end
       '';
     }
+    # The user's own, not LazyVim's. The clipboard provider writes to the
+    # clipboard of the machine Neovim runs on. When the terminal showing Neovim
+    # is on another machine, as with a remote Rex session or over SSH, that is
+    # the wrong one. OSC 52 has the terminal set its own clipboard as well.
+    {
+      group = "cipher_osc52_yank";
+      event = "TextYankPost";
+      callback.__raw = ''
+        function()
+          local event = vim.v.event
+          local unnamed = event.regname == "" and vim.o.clipboard:find("unnamedplus", 1, true)
+          if event.regname ~= "+" and not unnamed then
+            return
+          end
+          local lines = vim.list_extend({}, event.regcontents)
+          if event.regtype == "V" then
+            lines[#lines + 1] = ""
+          end
+          require("vim.ui.clipboard.osc52").copy("+")(lines)
+        end
+      '';
+    }
     {
       group = "cipher_resize_splits";
       event = "VimResized";

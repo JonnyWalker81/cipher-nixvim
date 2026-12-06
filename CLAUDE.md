@@ -26,7 +26,7 @@ The configuration is shaped like LazyVim. It has LazyVim's keys, options, autocm
 | `lib/default.nix` | `keymap.map`, `keymap.fn`, and `icons`, passed to every module |
 | `config/default.nix` | Imports the modules below |
 | `config/settings.nix` | Options and globals, including `mapleader`, `autoformat`, and `root_spec` |
-| `config/autocmd.nix` | LazyVim's autocmds in `cipher_*` groups |
+| `config/autocmd.nix` | LazyVim's autocmds in `cipher_*` groups, and the user's `cipher_osc52_yank`, which copies each yank to the terminal's clipboard |
 | `config/keymaps.nix` | LazyVim's general keymaps, the `<leader>u` toggle list, and the user's own maps |
 | `config/cipher.nix` | Ships the `cipher.*` Lua modules and wires the root cache and format-on-save autocmds |
 | `config/lua/cipher/` | The Lua glue modules |
