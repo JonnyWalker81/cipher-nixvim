@@ -44,7 +44,10 @@ in
       options = {
         theme = "auto";
         always_divide_middle = true;
-        globalstatus = true;
+        # One global statusline, except in neorex (it sets vim.g.neorex before
+        # init.lua): there each Neovim window is its own Rex pane, which can
+        # only show a per-window statusline.
+        globalstatus.__raw = "vim.g.neorex ~= true";
         disabled_filetypes.statusline = [
           "dashboard"
           "alpha"
