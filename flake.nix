@@ -7,13 +7,12 @@
     # flake-parts.url = "github:hercules-ci/flake-parts";
     flake-utils.url = "github:numtide/flake-utils";
 
-    neovim-nightly-overlay = {
-      url = "github:nix-community/neovim-nightly-overlay";
-
-      # Only need unstable until the lpeg fix hits mainline, probably
-      # not very long... can safely switch back for 23.11.
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Neovim nightly (master), used as nixvim's package in config/package.nix.
+    # Deliberately not following our nixpkgs: nightly needs dependencies a
+    # release nixpkgs may not have yet (e.g. libghostty-vt), and the overlay's
+    # own pin is the one its CI builds against (and caches on
+    # nix-community.cachix.org).
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
 
   };
 

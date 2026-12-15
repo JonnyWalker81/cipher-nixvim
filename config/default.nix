@@ -1,5 +1,6 @@
 {
   imports = [
+    ./package.nix
     ./disable-haskell-simple.nix
     ./lazy.nix
     ./settings.nix
