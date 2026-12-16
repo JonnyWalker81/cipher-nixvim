@@ -7,6 +7,7 @@
     ./autocmd.nix
     ./keymaps.nix
     ./cipher.nix
+    ./cheatsheet
     ./plugins
   ];
 }
