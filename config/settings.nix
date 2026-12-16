@@ -27,6 +27,9 @@
 
   opts = {
     autowrite = true;
+    # Reload files changed outside Neovim (an agent in another Rex pane);
+    # cipher_checktime in autocmd.nix triggers the check.
+    autoread = true;
     completeopt = "menu,menuone,noselect";
     conceallevel = 2;
     confirm = true;

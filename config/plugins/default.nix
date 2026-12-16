@@ -8,6 +8,7 @@
     ./theme
 
     ./ai/claudecode.nix
+    ./ai/rex-relay.nix
     ./ai/copilot.nix
     ./ai/supermaven.nix
 

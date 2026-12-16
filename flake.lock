@@ -164,12 +164,29 @@
         "type": "github"
       }
     },
+    "rex-relay": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797331085,
+        "narHash": "sha256-sVFFTrBBISWqoMz2NuZ82Siga3lQQ2d1IsOYd0/oR2g=",
+        "owner": "crierr",
+        "repo": "rex-relay.nvim",
+        "rev": "5e67ad0541fa115ba03dc5cd056f1d86abaa11e0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crierr",
+        "repo": "rex-relay.nvim",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nixpkgs": "nixpkgs_2",
-        "nixvim": "nixvim"
+        "nixvim": "nixvim",
+        "rex-relay": "rex-relay"
       }
     },
     "systems": {

@@ -90,5 +90,6 @@ in
       desc = "Review Pull Request, Any State (Diffview)";
     })
     (map "n" "<leader>gvq" "<cmd>DiffviewClose<cr>" { desc = "Close Diffview"; })
+    (map "n" "<leader>gvr" "<cmd>DiffviewRefresh<cr>" { desc = "Refresh Diffview"; })
   ];
 }

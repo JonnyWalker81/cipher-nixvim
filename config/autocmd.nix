@@ -3,15 +3,28 @@ let
   autoCmd = [
     {
       group = "cipher_checktime";
+      # BufEnter and CursorHold pick up edits a CLI agent makes from another
+      # Rex pane without waiting for Neovim to regain focus.
       event = [
         "FocusGained"
         "TermClose"
         "TermLeave"
+        "BufEnter"
+        "CursorHold"
       ];
       callback.__raw = ''
-        function()
-          if vim.o.buftype ~= "nofile" then
-            vim.cmd("checktime")
+        function(args)
+          if vim.o.buftype == "nofile" or vim.fn.getcmdwintype() ~= "" then
+            return
+          end
+          vim.cmd("checktime")
+          -- An open Diffview doesn't notice files changing on disk: refresh it
+          -- when Neovim regains focus (not on every CursorHold).
+          if args.event == "FocusGained" and package.loaded["diffview"] then
+            local ok, lib = pcall(require, "diffview.lib")
+            if ok and lib.get_current_view() then
+              vim.cmd("DiffviewRefresh")
+            end
           end
         end
       '';

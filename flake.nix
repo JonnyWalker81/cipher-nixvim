@@ -14,6 +14,12 @@
     # nix-community.cachix.org).
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
 
+    # Not in nixpkgs; built in config/plugins/ai/rex-relay.nix.
+    rex-relay = {
+      url = "github:crierr/rex-relay.nvim";
+      flake = false;
+    };
+
   };
 
   outputs =
