@@ -63,6 +63,8 @@ in
         end
         git.bootstrap.done = false
       end
+
+      require("cipher.neorex").diffview()
     '';
   };
 

@@ -10,6 +10,7 @@ let
     "lualine"
     "treesitter"
     "pr"
+    "neorex"
   ];
 
   fn = args: body: lib.nixvim.mkRaw "function(${args}) ${body} end";

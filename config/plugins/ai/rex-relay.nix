@@ -14,6 +14,7 @@
 
   extraConfigLua = ''
     require("rex-relay").setup({ prefix = "<leader>r" })
+    require("cipher.neorex").relay()
   '';
 
   plugins.which-key.settings.spec = [

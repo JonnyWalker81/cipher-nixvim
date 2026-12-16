@@ -40,7 +40,7 @@ A file has no effect unless a chain of imports from `config/default.nix` reaches
 
 ## The `cipher.*` Lua modules
 
-Each module ports the LazyVim file named in its first line, except `cipher.pr`, which is the user's own. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
+Each module ports the LazyVim file named in its first line, except `cipher.pr` and `cipher.neorex`, which are the user's own. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
 
 | Module | Holds | Called from |
 |---|---|---|
@@ -53,6 +53,7 @@ Each module ports the LazyVim file named in its first line, except `cipher.pr`, 
 | `cipher.lualine` | `root_dir` and `pretty_path` statusline components | `config/plugins/ui/lualine.nix` |
 | `cipher.treesitter` | Buffer-local move keys for nvim-treesitter-textobjects | `config/plugins/treesitter/treesitter-textobjects.nix` |
 | `cipher.pr` | `pick` opens the Snacks pull request picker. `diffview` fetches the chosen pull request and opens Diffview on it against its base branch | `config/plugins/git/diffview.nix` |
+| `cipher.neorex` | `relay` points rex-relay at an open pane when neorex's launch pane has closed, and turns Diffview's `diffview://` buffer names into work-tree paths. `diffview` keeps neorex's panes to Diffview's own windows while it is open and removes them when it closes, and puts the file panel on the left | `config/plugins/ai/rex-relay.nix`, `config/plugins/git/diffview.nix` |
 
 ## Key scheme
 
