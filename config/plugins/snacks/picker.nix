@@ -96,6 +96,13 @@ in
 {
   plugins.snacks.settings.picker = {
     ui_select = true;
+    # Under neorex every shown window is external and each tab page keeps one
+    # hidden ordinary "anchor" window. Picking a file from a non-file window
+    # (the alpha dashboard, a terminal) made snacks skip the non-file windows
+    # and fall back to the last ordinary one -- the anchor -- so the file
+    # opened where no pane shows it. In neorex, open into the window the
+    # picker was started from instead.
+    main.__raw = "vim.g.neorex and { file = false } or nil";
     layouts.default.__raw = ''
       {
         reverse = true,
