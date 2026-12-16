@@ -53,8 +53,18 @@ let
 
     # LazyVim also stops the active snippet here. Its mini.snippets extra, the
     # engine this config uses, turns that step into a no-op on purpose.
-    (map [ "i" "n" "s" ] "<esc>" (fn ''vim.cmd("noh") return "<esc>"'') {
-      desc = "Escape and Clear hlsearch";
+    # In Normal mode it also clears multicursors: their own key, <C-l>, is
+    # Rex's "focus pane right" (users/rex/init.lua), so it never gets here.
+    # Insert-mode <esc> keeps them, so leaving Insert doesn't drop them.
+    (map [ "i" "n" "s" ] "<esc>" (fn ''
+      vim.cmd("noh")
+      if vim.fn.mode() == "n" then
+        local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+        vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+      end
+      return "<esc>"
+    '') {
+      desc = "Escape, Clear hlsearch and multicursors";
       expr = true;
     })
 
@@ -212,6 +222,16 @@ let
     { keys, expr }: expr + lib.concatMapStrings (key: '':map("${key}")'') (lib.toList keys);
 
   own = [
+    # Built-in multicursor (Neovim 0.14, :help multicursor): a cursor on every
+    # match of the word under the cursor, or of the selected text. Visual `*`
+    # is Neovim's default mapping that searches the selection, hence remap.
+    # Edit as usual afterwards; <esc> in Normal mode clears the cursors.
+    (map "n" "<leader>m" "zq*" { desc = "Multicursor: every match of word"; })
+    (map "x" "<leader>m" "*zqgn" {
+      desc = "Multicursor: every match of selection";
+      remap = true;
+    })
+
     (map "n" "<A-Up>" "<cmd>m .-2<cr>==" { desc = "Move line up"; })
     (map "v" "<A-Up>" ":m '<-2<cr>gv=gv" { desc = "Move line up"; })
     (map "n" "<A-Down>" "<cmd>m .+1<cr>==" { desc = "Move line down"; })
