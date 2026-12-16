@@ -18,6 +18,22 @@ let
   };
   next = key: select key "next" "Open the diff for the next file";
   prev = key: select key "prev" "Open the diff for the previous file";
+
+  # <C-w>w, which neorex also follows from pane to pane.
+  cycle = [
+    {
+      mode = "n";
+      key = "<C-n>";
+      action = "<cmd>wincmd w<cr>";
+      description = "Next Diffview window";
+    }
+    {
+      mode = "n";
+      key = "<C-p>";
+      action = "<cmd>wincmd W<cr>";
+      description = "Previous Diffview window";
+    }
+  ];
 in
 {
   plugins.diffview = {
@@ -36,14 +52,15 @@ in
     settings = {
       enhanced_diff_hl = true;
       keymaps = {
-        file_panel = [
+        view = cycle;
+        file_panel = cycle ++ [
           close
           (next "j")
           (next "<down>")
           (prev "k")
           (prev "<up>")
         ];
-        file_history_panel = [ close ];
+        file_history_panel = cycle ++ [ close ];
       };
     };
 
