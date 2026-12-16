@@ -55,6 +55,7 @@
     ./lang/nix.nix
     ./lang/ocaml.nix
     ./lang/odin.nix
+    ./lang/org.nix
     ./lang/rust-no-test.nix
     ./lang/shell.nix
     ./lang/terraform.nix
