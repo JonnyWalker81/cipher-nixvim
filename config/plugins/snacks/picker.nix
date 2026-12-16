@@ -16,14 +16,11 @@ let
 
   lazyvim = [
     (map "n" "<leader>," (picker "buffers") { desc = "Buffers"; })
-    (map "n" "<leader>/" (pick "grep") { desc = "Grep (Root Dir)"; })
     (map "n" "<leader>:" (picker "command_history") { desc = "Command History"; })
-    (map "n" "<leader><space>" (pick "files") { desc = "Find Files (Root Dir)"; })
     (map "n" "<leader>n" (picker "notifications") { desc = "Notification History"; })
 
     (map "n" "<leader>fb" (picker "buffers") { desc = "Buffers"; })
     (map "n" "<leader>fB" (pickerWith "buffers" "{ hidden = true, nofile = true }") { desc = "Buffers (all)"; })
-    (map "n" "<leader>ff" (pick "files") { desc = "Find Files (Root Dir)"; })
     (map "n" "<leader>fF" (pickCwd "files") { desc = "Find Files (cwd)"; })
     (map "n" "<leader>fg" (picker "git_files") { desc = "Find Files (git-files)"; })
     (map "n" "<leader>fr" (pick "recent") { desc = "Recent"; })
@@ -41,9 +38,7 @@ let
 
     (map "n" "<leader>sb" (picker "lines") { desc = "Buffer Lines"; })
     (map "n" "<leader>sB" (picker "grep_buffers") { desc = "Grep Open Buffers"; })
-    (map "n" "<leader>sg" (pick "grep") { desc = "Grep (Root Dir)"; })
     (map "n" "<leader>sG" (pickCwd "grep") { desc = "Grep (cwd)"; })
-    (map [ "n" "x" ] "<leader>sw" (pick "grep_word") { desc = "Visual selection or word (Root Dir)"; })
     (map [ "n" "x" ] "<leader>sW" (pickCwd "grep_word") { desc = "Visual selection or word (cwd)"; })
 
     (map "n" "<leader>s\"" (picker "registers") { desc = "Registers"; })
@@ -80,12 +75,15 @@ let
   };
 
   own = [
+    # FFF (editor/fff.nix) took <leader><space>, <leader>ff, <leader>/,
+    # <leader>sg, <leader>sw and <leader>sd; the snacks file and grep pickers moved here.
+    (map "n" "<leader>F" (pick "files") { desc = "Find Files (snacks, Root Dir)"; })
+    (map "n" "<leader>G" (pick "grep") { desc = "Grep (snacks, Root Dir)"; })
     # The current buffer is left out so that Enter jumps to the previous one.
     (map "n" "<leader>bb" (pickerWith "buffers" "{ sort_lastused = true, current = false }") {
       desc = "Buffers (Most Recent First)";
     })
     (map "n" "<leader>fd" (pickFileDir "files") { desc = "Find Files (File Dir)"; })
-    (map "n" "<leader>sd" (pickFileDir "grep") { desc = "Grep (File Dir)"; })
     (map "n" "<leader>xd" (picker "diagnostics") { desc = "Diagnostics (Picker)"; })
     (map "n" "<leader>fO" (picker "smart") { desc = "Find Smart (Frecency)"; })
     (map "n" "<leader>fS" (pickerWith "spelling" ''{ layout = { preset = "select" } }'') {

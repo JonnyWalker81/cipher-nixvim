@@ -30,6 +30,7 @@
     ./git/octo.nix
     ./git/neogit.nix
 
+    ./editor/fff.nix
     ./editor/flash.nix
     ./editor/grug-far.nix
     ./editor/lzn.nix
