@@ -28,10 +28,10 @@ let
     (map [ "n" "x" ] "k" "v:count == 0 ? 'gk' : 'k'" { desc = "Up"; expr = true; })
     (map [ "n" "x" ] "<Up>" "v:count == 0 ? 'gk' : 'k'" { desc = "Up"; expr = true; })
 
-    (map "n" "<C-h>" "<C-w>h" { desc = "Go to Left Window"; })
-    (map "n" "<C-j>" "<C-w>j" { desc = "Go to Lower Window"; })
-    (map "n" "<C-k>" "<C-w>k" { desc = "Go to Upper Window"; })
-    (map "n" "<C-l>" "<C-w>l" { desc = "Go to Right Window"; })
+    # No <C-h/j/k/l> window moves (LazyVim has them): pane navigation is
+    # Rex's alt+h/j/k/l, which also moves between neorex's windows, and
+    # <C-l> stays Neovim's own (clear multicursors, redraw). Plain splits
+    # still move with <C-w>h/j/k/l.
 
     (map "n" "<C-Up>" "<cmd>resize +2<cr>" { desc = "Increase Window Height"; })
     (map "n" "<C-Down>" "<cmd>resize -2<cr>" { desc = "Decrease Window Height"; })
@@ -53,9 +53,8 @@ let
 
     # LazyVim also stops the active snippet here. Its mini.snippets extra, the
     # engine this config uses, turns that step into a no-op on purpose.
-    # In Normal mode it also clears multicursors: their own key, <C-l>, is
-    # Rex's "focus pane right" (users/rex/init.lua), so it never gets here.
-    # Insert-mode <esc> keeps them, so leaving Insert doesn't drop them.
+    # In Normal mode it also clears multicursors, as <C-l> does. Insert-mode
+    # <esc> keeps them, so leaving Insert doesn't drop them.
     (map [ "i" "n" "s" ] "<esc>" (fn ''
       vim.cmd("noh")
       if vim.fn.mode() == "n" then
@@ -225,7 +224,7 @@ let
     # Built-in multicursor (Neovim 0.14, :help multicursor): a cursor on every
     # match of the word under the cursor, or of the selected text. Visual `*`
     # is Neovim's default mapping that searches the selection, hence remap.
-    # Edit as usual afterwards; <esc> in Normal mode clears the cursors.
+    # Edit as usual afterwards; <esc> in Normal mode or <C-l> clears them.
     (map "n" "<leader>m" "zq*" { desc = "Multicursor: every match of word"; })
     (map "x" "<leader>m" "*zqgn" {
       desc = "Multicursor: every match of selection";
