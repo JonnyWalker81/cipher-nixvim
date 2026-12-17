@@ -82,9 +82,11 @@ function M.diffview(number, repo, opts)
         opened[view] = { number = number, repo = repo, from = opts.from }
         if not cleanup then
           cleanup = function(_, closed)
+            M.hide_comments(closed)
             opened[closed] = nil
           end
           DiffviewGlobal.emitter:on("view_closed", cleanup)
+          M.follow_comments()
         end
       end)
     end)
@@ -239,7 +241,141 @@ local function guh_row(buf, path, side, line)
   end
 end
 
--- `cc`, or `c` on a selection, in a Diffview showing a pull request: comment on
+-- guh's comments on a pull request, shown as diagnostics in its Diffview: on
+-- the left for comments on the base, on the right for the head, each led by
+-- its author and date. They come from guh's prdiff/ buffer, so guh has to have
+-- loaded the pull request (`dv` opens Diffview from there). Comments on code
+-- from an old push stay in guh, where they sit at the top of the diff.
+local ns = vim.api.nvim_create_namespace("cipher.pr.comments")
+local shown = {} -- view -> the buffers given its diagnostics
+
+-- Each diff row of guh's prdiff/ buffer `buf`: its file's path and its line
+-- numbers on the base (`old`) and the head (`new`), nil on the side it is not.
+local function guh_rows(buf)
+  local rows, file, old, new = {}, nil, nil, nil
+  for i, l in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+    local heading = l:match("^diff %-%-git a/.- b/(.+)$")
+    if heading then
+      file = not heading:match("^outdated%-") and (heading:gsub("^outside%-[^:]+:", "")) or nil
+      old, new = nil, nil
+    elseif file then
+      local o, n = l:match("^@@ %-(%d+),?%d* %+(%d+)")
+      if n then
+        old, new = tonumber(o), tonumber(n)
+      elseif old then
+        local c = l:sub(1, 1)
+        if c == " " or c == "+" or c == "-" then
+          rows[i] = { path = file, old = c ~= "+" and old or nil, new = c ~= "-" and new or nil }
+          old = c ~= "+" and old + 1 or old
+          new = c ~= "-" and new + 1 or new
+        end
+      end
+    end
+  end
+  return rows
+end
+
+-- GitHub's UTC time "2026-12-17T03:12:11Z" as local "2026-12-16 19:12".
+local function local_time(utc)
+  local y, mo, d, h, mi, sec = (utc or ""):match("^(%d+)-(%d+)-(%d+)T(%d+):(%d+):(%d+)Z$")
+  if not y then
+    return utc
+  end
+  local t = os.time({ year = y, month = mo, day = d, hour = h, min = mi, sec = sec })
+  local now = os.time()
+  return os.date("%Y-%m-%d %H:%M", t + os.difftime(now, os.time(os.date("!*t", now))))
+end
+
+-- A thread's comments, each led by its author and when it was last edited.
+local function thread_text(comments, fallback)
+  local parts = {}
+  for _, c in ipairs(comments) do
+    local by = c.user or "?"
+    if c.updated_at and c.updated_at ~= "" then
+      by = by .. " · " .. local_time(c.updated_at)
+    end
+    table.insert(parts, by .. "\n" .. vim.trim(c.body or ""))
+  end
+  return #parts > 0 and table.concat(parts, "\n\n") or fallback
+end
+
+-- Puts guh's comments on the file `view` shows.
+function M.show_comments(view)
+  local pr = opened[view]
+  local layout, file = view and view.cur_layout, view and view.panel.cur_file
+  if not (pr and layout and file) then
+    return
+  end
+  local sides = { LEFT = layout.a and layout.a.file, RIGHT = layout.b and layout.b.file }
+  local found = { LEFT = {}, RIGHT = {} }
+  local diff, guh_ns = guh_diff(pr), vim.api.nvim_get_namespaces()["guh.comments"]
+  if diff and guh_ns then
+    local rows = guh_rows(diff)
+    for _, d in ipairs(vim.diagnostic.get(diff, { namespace = guh_ns })) do
+      local comments = d.user_data and d.user_data.comments or {}
+      local side = comments[1] and comments[1].side == "LEFT" and "LEFT" or "RIGHT"
+      local key = side == "LEFT" and "old" or "new"
+      local first, last
+      for r = d.lnum + 1, math.max(d.end_lnum or 0, d.lnum + 1) do
+        local row = rows[r]
+        if row and row.path == file.path and row[key] then
+          first, last = first or row[key], row[key]
+        end
+      end
+      if first then
+        table.insert(found[side], {
+          lnum = first - 1,
+          end_lnum = last - 1,
+          col = 0,
+          message = thread_text(comments, d.message),
+          severity = d.severity,
+          source = "guh",
+        })
+      end
+    end
+  end
+  shown[view] = shown[view] or {}
+  for side, f in pairs(sides) do
+    if f.bufnr and vim.api.nvim_buf_is_valid(f.bufnr) then
+      vim.diagnostic.set(ns, f.bufnr, found[side])
+      shown[view][f.bufnr] = true
+    end
+  end
+end
+
+-- Takes them away again as `view` closes.
+function M.hide_comments(view)
+  for buf in pairs(shown[view] or {}) do
+    if vim.api.nvim_buf_is_valid(buf) then
+      vim.diagnostic.reset(ns, buf)
+    end
+  end
+  shown[view] = nil
+end
+
+-- Shows them as Diffview shows a file, and again as guh reloads them (`R`, or
+-- after a comment is posted).
+function M.follow_comments()
+  local group = vim.api.nvim_create_augroup("cipher_pr_comments", {})
+  vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "DiffviewDiffBufWinEnter",
+    callback = vim.schedule_wrap(function()
+      M.show_comments(require("diffview.lib").get_current_view())
+    end),
+  })
+  vim.api.nvim_create_autocmd("DiagnosticChanged", {
+    group = group,
+    pattern = "guh://*/prdiff/*",
+    callback = vim.schedule_wrap(function()
+      for view in pairs(opened) do
+        M.show_comments(view)
+      end
+    end),
+  })
+end
+
+-- Enter, on a line or a selection, in a Diffview showing a pull request: comment on
 -- those lines through guh, which opens its comment buffer (`ZZ` posts it).
 -- The left side comments on the base, the right side on the head. Anywhere
 -- else, the key's own meaning.
