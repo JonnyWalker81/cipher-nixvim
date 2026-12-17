@@ -84,6 +84,10 @@ let
       desc = "Buffers (Most Recent First)";
     })
     (map "n" "<leader>fd" (pickFileDir "files") { desc = "Find Files (File Dir)"; })
+    # Like Emacs find-file: the prompt is a path, the list follows the folder
+    # typed so far, and a path that matches nothing opens as a new file
+    # (lua/cipher/find_file.lua).
+    (map "n" "<leader>fc" (fn ''require("cipher.find_file").pick()'') { desc = "Find or Create File (path)"; })
     (map "n" "<leader>xd" (picker "diagnostics") { desc = "Diagnostics (Picker)"; })
     (map "n" "<leader>fO" (picker "smart") { desc = "Find Smart (Frecency)"; })
     (map "n" "<leader>fS" (pickerWith "spelling" ''{ layout = { preset = "select" } }'') {
