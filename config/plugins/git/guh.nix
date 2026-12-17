@@ -52,6 +52,12 @@ in
       group = "cipher_guh";
       callback.__raw = ''function(e) require("cipher.pr").release(e.buf) end'';
     }
+    {
+      event = "BufWinLeave";
+      pattern = [ "guh://*/prdiff/*" "guh://*/prcomments/*" ];
+      group = "cipher_guh";
+      callback.__raw = ''function(e) require("cipher.pr").close_pair(e.buf) end'';
+    }
   ];
 
   keymaps = [

@@ -459,4 +459,33 @@ function M.release(buf)
   end
 end
 
+
+-- guh's `dd` opens the diff (prdiff/) with its comments (prcomments/) in a
+-- window beside it, and leaves the other open once one goes, as `-` takes
+-- either up to the pull request or the repo. Closes the other once `buf`, one
+-- of the two, is in no window, unless it is the last window of its tab.
+local pairs_of = { prdiff = "prcomments", prcomments = "prdiff" }
+
+function M.close_pair(buf)
+  local base, feat, id = vim.api.nvim_buf_get_name(buf):match("^(guh://.+)/(%a+)/(%d+)$")
+  local other = feat and pairs_of[feat] and ("%s/%s/%s"):format(base, pairs_of[feat], id)
+  if not other then
+    return
+  end
+  vim.schedule(function()
+    if vim.api.nvim_buf_is_valid(buf) and #vim.fn.win_findbuf(buf) > 0 then
+      return
+    end
+    for _, b in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_get_name(b) == other then
+        for _, win in ipairs(vim.fn.win_findbuf(b)) do
+          if #vim.api.nvim_tabpage_list_wins(vim.api.nvim_win_get_tabpage(win)) > 1 then
+            pcall(vim.api.nvim_win_close, win, false)
+          end
+        end
+      end
+    end
+  end)
+end
+
 return M
