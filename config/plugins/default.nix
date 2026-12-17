@@ -29,6 +29,7 @@
     ./git/diffview.nix
     ./git/gitsigns.nix
     ./git/octo.nix
+    ./git/guh.nix
     ./git/neogit.nix
 
     ./editor/fff.nix

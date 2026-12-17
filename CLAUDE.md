@@ -13,7 +13,7 @@ The configuration is shaped like LazyVim. It has LazyVim's keys, options, autocm
 - Nix declares the configuration. Declare plugins, options, keymaps, autocmds, user commands, and which-key groups with nixvim options (`plugins.*`, `opts`, `globals`, `keymaps`, `autoCmd`, `autoGroups`, `userCommands`).
 - Lua only holds functions that must run inside the editor. Put them in `config/lua/cipher/<name>.lua`. A short one-off callback can stay inline as `__raw`.
 - LazyVim's default key wins a collision. When one of your own tools wants a LazyVim key, move the tool. The user reassigned three LazyVim keys. `<leader>bb` opens the buffer picker, most recently viewed first, and `<leader>`` ` `` still switches to the other buffer. `<leader>gg` opens Neogit, and Lazygit at the project root is on `<leader>gz`. `<leader>sd` greps from the current file's directory, and the diagnostics picker is on `<leader>xd`.
-- Take a plugin from its nixvim module, `plugins.<name>`. If nixvim has no module, add `pkgs.vimPlugins.<name>` to `extraPlugins`. Do not add a flake input for a plugin.
+- Take a plugin from its nixvim module, `plugins.<name>`. If nixvim has no module, add `pkgs.vimPlugins.<name>` to `extraPlugins`. Add a flake input (`flake = false`, built with `pkgs.vimUtils.buildVimPlugin`) only for a plugin that nixpkgs lacks, as rex-relay and guh are.
 - Name an autocmd group `cipher_<name>` where LazyVim names it `lazyvim_<name>`.
 - To remove a plugin, remove its file, its import, and every reference to it.
 - Keep a comment only for a reason that the code cannot show.
@@ -74,6 +74,7 @@ The user's own tools sit on keys that LazyVim leaves free:
 | oil | `-` |
 | neogit | `<leader>gg`, in place of LazyVim's Lazygit |
 | Lazygit | `<leader>gz` at the project root, `<leader>gG` at the cwd |
+| guh | `<leader>gu` opens the repo's page (or your notifications), `<leader>gU` opens the PR, issue, commit or URL under the cursor. `g?` lists its keys inside `guh://` buffers |
 | octo | `<leader>gvp`, `<leader>gvP`, in the `<leader>gv` review group. LazyVim's octo extra uses `<leader>gp` and `<leader>gP`, which hold the Snacks GitHub pickers |
 | diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq`. `<leader>gvd` and `<leader>gvD` pick a GitHub pull request and open it in Diffview. Inside Diffview, `<C-n>` and `<C-p>` cycle its windows |
 | Snacks undo picker | `<leader>su` |

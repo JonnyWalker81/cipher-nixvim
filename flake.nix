@@ -20,6 +20,12 @@
       flake = false;
     };
 
+    # nixpkgs-unstable has no guh-nvim; built in config/plugins/git/guh.nix.
+    guh = {
+      url = "github:justinmk/guh.nvim";
+      flake = false;
+    };
+
   };
 
   outputs =
