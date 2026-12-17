@@ -297,4 +297,30 @@ function M.comment(lhs)
   vim.cmd(("%d,%dGuhComment"):format(row1, row2))
 end
 
+-- guh's comment, review and merge buffers stay modified and act when written:
+-- writing posts the comment, or aborts it when empty. Under neorex, opening
+-- one as a pane runs a command that would leave it: 'autowrite' then writes
+-- it at once, and 'confirm' asks whether to save it. Both are off while any
+-- is open, so that command fails quietly and the buffer stays. `hold` runs as
+-- one appears and `release` as it goes.
+local editing, saved = {}, nil
+
+function M.hold(buf)
+  if next(editing) == nil then
+    saved = { autowrite = vim.o.autowrite, confirm = vim.o.confirm }
+    vim.o.autowrite, vim.o.confirm = false, false
+  end
+  editing[buf] = true
+end
+
+function M.release(buf)
+  if not editing[buf] then
+    return
+  end
+  editing[buf] = nil
+  if next(editing) == nil then
+    vim.o.autowrite, vim.o.confirm = saved.autowrite, saved.confirm
+  end
+end
+
 return M

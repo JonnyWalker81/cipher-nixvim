@@ -40,6 +40,18 @@ in
         end
       '';
     }
+    {
+      event = [ "BufNew" "BufFilePost" "BufWinEnter" ];
+      pattern = [ "guh://*/comment/*" "guh://*/review/*" "guh://*/merge/*" ];
+      group = "cipher_guh";
+      callback.__raw = ''function(e) require("cipher.pr").hold(e.buf) end'';
+    }
+    {
+      event = "BufWipeout";
+      pattern = [ "guh://*/comment/*" "guh://*/review/*" "guh://*/merge/*" ];
+      group = "cipher_guh";
+      callback.__raw = ''function(e) require("cipher.pr").release(e.buf) end'';
+    }
   ];
 
   keymaps = [

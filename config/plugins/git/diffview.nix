@@ -20,7 +20,7 @@ let
   prev = key: select key "prev" "Open the diff for the previous file";
 
   # In a Diffview showing a pull request (cipher.pr): `-` goes back to guh, and
-  # `cc` or a selection's `c` comments on the pull request through guh.
+  # Enter, on a line or a selection, comments on the pull request through guh.
   # Elsewhere each keeps its meaning: Oil, staging, change.
   back = fallback: {
     mode = "n";
@@ -31,14 +31,14 @@ let
   comment = [
     {
       mode = "n";
-      key = "cc";
-      action.__raw = ''function() require("cipher.pr").comment("cc") end'';
+      key = "<CR>";
+      action.__raw = ''function() require("cipher.pr").comment("<CR>") end'';
       description = "Comment on the pull request line (guh)";
     }
     {
       mode = "x";
-      key = "c";
-      action.__raw = ''function() require("cipher.pr").comment("c") end'';
+      key = "<CR>";
+      action.__raw = ''function() require("cipher.pr").comment("<CR>") end'';
       description = "Comment on the pull request lines (guh)";
     }
   ];
