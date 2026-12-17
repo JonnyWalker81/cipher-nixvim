@@ -38,9 +38,11 @@ end
 --
 -- The head goes to refs/pull/<number>/head, which is not a branch, so nothing
 -- is checked out. The base is fetched too, so the comparison is against the
--- remote's copy and not a local branch that may be behind. --imply-local only
--- has an effect when the pull request is what is checked out: the right-hand
--- side is then the working tree, where the language server works.
+-- remote's copy and not a local branch that may be behind. When the pull
+-- request is what is checked out, --imply-local makes the right-hand side the
+-- working tree, where the language server works. It is left off otherwise:
+-- it swaps whichever end is HEAD, so a checkout of the base would put the
+-- working tree on the left and show the pull request backwards.
 function M.diffview(number, repo)
   local cwd = vim.uv.cwd()
   run({ "git", "remote", "-v" }, cwd, function(remotes)
@@ -52,7 +54,13 @@ function M.diffview(number, repo)
       Snacks.notify.info(("Fetching #%d from %s"):format(number, remote), { title = "Pull Request" })
       local fetch = { "git", "fetch", remote, ("+refs/heads/%s:%s"):format(base, tracking), ("+%s:%s"):format(head, head) }
       run(fetch, cwd, function()
-        vim.cmd.DiffviewOpen({ args = { tracking .. "..." .. head, "--imply-local", "-C" .. cwd } })
+        local checked_out = vim.system({ "git", "rev-parse", "HEAD", head }, { cwd = cwd, text = true }):wait()
+        local revs = vim.split(vim.trim(checked_out.stdout or ""), "\n")
+        local args = { tracking .. "..." .. head, "-C" .. cwd }
+        if checked_out.code == 0 and revs[1] == revs[2] then
+          table.insert(args, 2, "--imply-local")
+        end
+        vim.cmd.DiffviewOpen({ args = args })
       end)
     end)
   end)
