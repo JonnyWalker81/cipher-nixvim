@@ -19,6 +19,30 @@ let
   next = key: select key "next" "Open the diff for the next file";
   prev = key: select key "prev" "Open the diff for the previous file";
 
+  # In a Diffview showing a pull request (cipher.pr): `-` goes back to guh, and
+  # `cc` or a selection's `c` comments on the pull request through guh.
+  # Elsewhere each keeps its meaning: Oil, staging, change.
+  back = fallback: {
+    mode = "n";
+    key = "-";
+    action.__raw = ''function() require("cipher.pr").back(${fallback}) end'';
+    description = "Back to the pull request in guh";
+  };
+  comment = [
+    {
+      mode = "n";
+      key = "cc";
+      action.__raw = ''function() require("cipher.pr").comment("cc") end'';
+      description = "Comment on the pull request line (guh)";
+    }
+    {
+      mode = "x";
+      key = "c";
+      action.__raw = ''function() require("cipher.pr").comment("c") end'';
+      description = "Comment on the pull request lines (guh)";
+    }
+  ];
+
   # <C-w>w, which neorex also follows from pane to pane.
   cycle = [
     {
@@ -52,8 +76,9 @@ in
     settings = {
       enhanced_diff_hl = true;
       keymaps = {
-        view = cycle;
+        view = cycle ++ comment ++ [ (back "nil") ];
         file_panel = cycle ++ [
+          (back ''require("diffview.actions").toggle_stage_entry'')
           close
           (next "j")
           (next "<down>")

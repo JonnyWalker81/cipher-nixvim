@@ -74,7 +74,7 @@ The user's own tools sit on keys that LazyVim leaves free:
 | oil | `-` |
 | neogit | `<leader>gg`, in place of LazyVim's Lazygit |
 | Lazygit | `<leader>gz` at the project root, `<leader>gG` at the cwd |
-| guh | `<leader>gu` opens the repo's page (or your notifications), `<leader>gU` opens the PR, issue, commit or URL under the cursor. `g?` lists its keys inside `guh://` buffers |
+| guh | `<leader>gu` opens the repo's page (or your notifications), `<leader>gU` opens the PR, issue, commit or URL under the cursor. `<leader>gvg` and `<leader>gvG` pick a GitHub pull request and open it in guh. `g?` lists its keys inside `guh://` buffers. `dv` there opens the pull request in Diffview, where `-` returns to guh and `cc` (or `c` on a selection) comments on the line through guh; in other Diffviews those keys keep their meaning |
 | octo | `<leader>gvp`, `<leader>gvP`, in the `<leader>gv` review group. LazyVim's octo extra uses `<leader>gp` and `<leader>gP`, which hold the Snacks GitHub pickers |
 | diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq`. `<leader>gvd` and `<leader>gvD` pick a GitHub pull request and open it in Diffview. Inside Diffview, `<C-n>` and `<C-p>` cycle its windows |
 | Snacks undo picker | `<leader>su` |

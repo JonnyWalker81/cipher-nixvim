@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (keymap) map;
+  inherit (keymap) map fn;
 in
 {
   # guh.nvim: GitHub (repos, PRs with diff comments, issues, CI logs,
@@ -24,8 +24,31 @@ in
 
   extraPackages = [ pkgs.gh ];
 
+  # `dv` in a guh pull request buffer opens it side by side in Diffview, where
+  # `-` comes back (cipher.pr). guh's own d-keys are dd, dz and dl.
+  autoGroups.cipher_guh.clear = true;
+  autoCmd = [
+    {
+      event = "BufEnter";
+      pattern = "guh://*";
+      group = "cipher_guh";
+      callback.__raw = ''
+        function(e)
+          vim.keymap.set("n", "dv", function()
+            require("cipher.pr").from_guh()
+          end, { buffer = e.buf, desc = "Pull Request in Diffview" })
+        end
+      '';
+    }
+  ];
+
   keymaps = [
     (map "n" "<leader>gu" "<cmd>Guh<cr>" { desc = "GitHub: Repo or Notifications (Guh)"; })
     (map "n" "<leader>gU" "<cmd>Guh .<cr>" { desc = "GitHub: Open Target at Cursor (Guh)"; })
+    # Beside <leader>gvd and <leader>gvD, which open the pick in Diffview.
+    (map "n" "<leader>gvg" (fn ''require("cipher.pr").guh()'') { desc = "Review Pull Request (Guh)"; })
+    (map "n" "<leader>gvG" (fn ''require("cipher.pr").guh({ state = "all" })'') {
+      desc = "Review Pull Request, Any State (Guh)";
+    })
   ];
 }
