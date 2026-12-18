@@ -12,6 +12,7 @@ let
     "pr"
     "neorex"
     "find_file"
+    "buffers"
   ];
 
   fn = args: body: lib.nixvim.mkRaw "function(${args}) ${body} end";

@@ -79,10 +79,9 @@ let
     # <leader>sg, <leader>sw and <leader>sd; the snacks file and grep pickers moved here.
     (map "n" "<leader>F" (pick "files") { desc = "Find Files (snacks, Root Dir)"; })
     (map "n" "<leader>G" (pick "grep") { desc = "Grep (snacks, Root Dir)"; })
-    # The current buffer is left out so that Enter jumps to the previous one.
-    (map "n" "<leader>bb" (pickerWith "buffers" "{ sort_lastused = true, current = false }") {
-      desc = "Buffers (Most Recent First)";
-    })
+    # Most recently entered first, without the current buffer, so the highlighted
+    # entry is the previous buffer and Enter switches back (lua/cipher/buffers.lua).
+    (map "n" "<leader>bb" (fn ''require("cipher.buffers").pick()'') { desc = "Buffers (Most Recent First)"; })
     (map "n" "<leader>fd" (pickFileDir "files") { desc = "Find Files (File Dir)"; })
     # Like Emacs find-file: the prompt is a path, the list follows the folder
     # typed so far, and a path that matches nothing opens as a new file
@@ -96,6 +95,21 @@ let
   ];
 in
 {
+  # Numbers each entry into a buffer for <leader>bb's order (lua/cipher/buffers.lua).
+  autoGroups.cipher_buffers_mru.clear = true;
+  autoCmd = [
+    {
+      group = "cipher_buffers_mru";
+      event = "BufEnter";
+      callback.__raw = ''function(event) require("cipher.buffers").touch(event.buf) end'';
+    }
+    {
+      group = "cipher_buffers_mru";
+      event = "BufWipeout";
+      callback.__raw = ''function(event) require("cipher.buffers").forget(event.buf) end'';
+    }
+  ];
+
   plugins.snacks.settings.picker = {
     ui_select = true;
     # Under neorex every shown window is external and each tab page keeps one
