@@ -13,6 +13,7 @@ let
     "neorex"
     "find_file"
     "buffers"
+    "worktrees"
   ];
 
   fn = args: body: lib.nixvim.mkRaw "function(${args}) ${body} end";

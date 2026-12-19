@@ -31,6 +31,7 @@ let
     (map "n" "<leader>gD" (pickerWith "git_diff" ''{ base = "origin", group = true }'') { desc = "Git Diff (origin)"; })
     (map "n" "<leader>gs" (picker "git_status") { desc = "Git Status"; })
     (map "n" "<leader>gS" (picker "git_stash") { desc = "Git Stash"; })
+    (map "n" "<leader>gW" (fn ''require("cipher.worktrees").pick()'') { desc = "Git Worktrees (open in a tab)"; })
     (map "n" "<leader>gi" (picker "gh_issue") { desc = "GitHub Issues (open)"; })
     (map "n" "<leader>gI" (pickerWith "gh_issue" ''{ state = "all" }'') { desc = "GitHub Issues (all)"; })
     (map "n" "<leader>gp" (picker "gh_pr") { desc = "GitHub Pull Requests (open)"; })
