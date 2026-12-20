@@ -36,12 +36,12 @@
         {
           type = "button";
           val = "  Find File";
-          on_press.__raw = "function() Snacks.picker.files({ hidden = true }) end";
+          on_press.__raw = "function() require('fff').find_files() end";
           opts = {
             keymap = [
               "n"
               "f"
-              "<cmd>lua Snacks.picker.files({hidden = true})<cr>"
+              "<cmd>lua require('fff').find_files()<cr>"
               {
                 noremap = true;
                 silent = true;
@@ -111,12 +111,12 @@
         {
           type = "button";
           val = "󰈭  Find Word";
-          on_press.__raw = "function() Snacks.picker.grep() end";
+          on_press.__raw = "function() require('fff').live_grep() end";
           opts = {
             keymap = [
               "n"
               "g"
-              "<cmd>lua Snacks.picker.grep()<cr>"
+              "<cmd>lua require('fff').live_grep()<cr>"
               {
                 noremap = true;
                 silent = true;
