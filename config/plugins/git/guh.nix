@@ -35,6 +35,11 @@ in
   # picker yields whatever coroutine it is called from (its yielder), so that
   # task never resumed: the choice was lost and nothing was sent, with no
   # error. Open the menu from the main loop instead.
+  #
+  # guh aborts any review whose buffer is empty when written, but GitHub, like
+  # its web page, takes an approval without a message: for Approve, writing an
+  # empty buffer approves with none. guh.pr wraps comments.edit_comment when
+  # it loads, on first use, so the wrapper has to be in place before that.
   extraConfigLua = ''
     do
       local util = require("guh.util")
@@ -56,6 +61,33 @@ in
             wk.get()
           end
         end
+      end
+
+      local comments = require("guh.comments")
+      local edit_comment = comments.edit_comment
+      comments.edit_comment = function(feat, prnum, content, info, on_confirm)
+        edit_comment(feat, prnum, content, info, on_confirm)
+        local buf = vim.api.nvim_get_current_buf()
+        local approve = feat == "review" and (info and info.title or ""):match("^Approve ")
+        if not approve or not vim.api.nvim_buf_get_name(buf):match("/review/" .. prnum .. "$") then
+          return
+        end
+        -- guh's write handler, less its abort on an empty buffer. Its wipeout
+        -- handler still aborts when the buffer goes unwritten (ZQ).
+        for _, au in ipairs(vim.api.nvim_get_autocmds({ event = "BufWriteCmd", buffer = buf })) do
+          vim.api.nvim_del_autocmd(au.id)
+        end
+        vim.api.nvim_create_autocmd("BufWriteCmd", {
+          buffer = buf,
+          once = true,
+          callback = function()
+            local input = table.concat(vim.api.nvim_buf_get_lines(buf, 0, -1, false), "\n")
+            vim.bo[buf].modified = false
+            vim.schedule(function()
+              on_confirm(input)
+            end)
+          end,
+        })
       end
     end
   '';
