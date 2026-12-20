@@ -57,7 +57,8 @@ Open this sheet:  <leader>h   or   :Cheatsheet          Close:  q
 
 ## Find and grep  (FFF; snacks versions on F / G)
 
-  <leader><space>, <leader>ff   find files (FFF, cwd)
+  <leader><space>               find files (FFF, cwd)
+  <leader>ff, <leader>fc        find or create a file by path (Emacs-style)
   <leader>/, <leader>sg         live grep (FFF, cwd)
   <leader>sd                    grep the current file's directory
   <leader>sw                    grep word under cursor / selection

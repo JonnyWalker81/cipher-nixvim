@@ -76,7 +76,7 @@ let
   };
 
   own = [
-    # FFF (editor/fff.nix) took <leader><space>, <leader>ff, <leader>/,
+    # FFF (editor/fff.nix) took <leader><space>, <leader>/,
     # <leader>sg, <leader>sw and <leader>sd; the snacks file and grep pickers moved here.
     (map "n" "<leader>F" (pick "files") { desc = "Find Files (snacks, Root Dir)"; })
     (map "n" "<leader>G" (pick "grep") { desc = "Grep (snacks, Root Dir)"; })
@@ -87,6 +87,8 @@ let
     # Like Emacs find-file: the prompt is a path, the list follows the folder
     # typed so far, and a path that matches nothing opens as a new file
     # (lua/cipher/find_file.lua).
+    # Like Emacs' SPC f f; <leader><space> is FFF.
+    (map "n" "<leader>ff" (fn ''require("cipher.find_file").pick()'') { desc = "Find or Create File (path)"; })
     (map "n" "<leader>fc" (fn ''require("cipher.find_file").pick()'') { desc = "Find or Create File (path)"; })
     (map "n" "<leader>xd" (picker "diagnostics") { desc = "Diagnostics (Picker)"; })
     (map "n" "<leader>fO" (picker "smart") { desc = "Find Smart (Frecency)"; })

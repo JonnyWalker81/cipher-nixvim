@@ -13,7 +13,6 @@ in
 
   keymaps = [
     (map "n" "<leader><space>" (fn "require('fff').find_files()") { desc = "Find Files (FFF)"; })
-    (map "n" "<leader>ff" (fn "require('fff').find_files()") { desc = "Find Files (FFF)"; })
     (map "n" "<leader>/" (fn "require('fff').live_grep()") { desc = "Grep (FFF)"; })
     (map "n" "<leader>sg" (fn "require('fff').live_grep()") { desc = "Grep (FFF)"; })
     (map [ "n" "x" ] "<leader>sw" (fn "require('fff').live_grep_under_cursor()") {
