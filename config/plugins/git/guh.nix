@@ -29,9 +29,23 @@ in
   # (editor/whichkey.nix) is not bound there, and `c` then `R` after
   # 'timeoutlen' runs the change operator and flash's `R`. Have which-key read
   # the buffer again whenever guh sets its keys.
+  #
+  # guh asks through vim.ui.select (the cR review and cM merge menus, cr's
+  # reply/resolve, "Which comment?") from inside a vim.async task. Snacks'
+  # picker yields whatever coroutine it is called from (its yielder), so that
+  # task never resumed: the choice was lost and nothing was sent, with no
+  # error. Open the menu from the main loop instead.
   extraConfigLua = ''
     do
       local util = require("guh.util")
+      util.await_select = function(items, opts)
+        return vim.async.await(3, function(choices, select_opts, on_choice)
+          vim.schedule(function()
+            vim.ui.select(choices, select_opts, on_choice)
+          end)
+        end, items, opts)
+      end
+
       local set_default_keymaps = util.set_default_keymaps
       util.set_default_keymaps = function(buf, ...)
         set_default_keymaps(buf, ...)
