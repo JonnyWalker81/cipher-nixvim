@@ -37,8 +37,8 @@ in
   # error. Open the menu from the main loop instead.
   #
   # guh aborts any review whose buffer is empty when written, but GitHub, like
-  # its web page, takes an approval without a message: for Approve, writing an
-  # empty buffer approves with none. guh.pr wraps comments.edit_comment when
+  # its web page, takes an approval without a message: for Approve, the buffer
+  # starts empty (not guh's ":+1:") and writing it empty approves with none. guh.pr wraps comments.edit_comment when
   # it loads, on first use, so the wrapper has to be in place before that.
   extraConfigLua = ''
     do
@@ -66,9 +66,14 @@ in
       local comments = require("guh.comments")
       local edit_comment = comments.edit_comment
       comments.edit_comment = function(feat, prnum, content, info, on_confirm)
+        local approve = feat == "review" and (info and info.title or ""):match("^Approve ")
+        -- guh prefills ":+1:" so an approval could be written at all; it
+        -- would be sent as the message. Start empty, as GitHub's page does.
+        if approve then
+          content = { "" }
+        end
         edit_comment(feat, prnum, content, info, on_confirm)
         local buf = vim.api.nvim_get_current_buf()
-        local approve = feat == "review" and (info and info.title or ""):match("^Approve ")
         if not approve or not vim.api.nvim_buf_get_name(buf):match("/review/" .. prnum .. "$") then
           return
         end
