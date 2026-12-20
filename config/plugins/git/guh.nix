@@ -24,6 +24,28 @@ in
 
   extraPackages = [ pkgs.gh ];
 
+  # guh sets its buffer keys (cR, cC, cc, ...) once a view's data loads, after
+  # which-key has read the buffer's keys. Without them which-key's `c` trigger
+  # (editor/whichkey.nix) is not bound there, and `c` then `R` after
+  # 'timeoutlen' runs the change operator and flash's `R`. Have which-key read
+  # the buffer again whenever guh sets its keys.
+  extraConfigLua = ''
+    do
+      local util = require("guh.util")
+      local set_default_keymaps = util.set_default_keymaps
+      util.set_default_keymaps = function(buf, ...)
+        set_default_keymaps(buf, ...)
+        local ok, wk = pcall(require, "which-key.buf")
+        if ok then
+          wk.clear({ buf = buf })
+          if buf == vim.api.nvim_get_current_buf() then
+            wk.get()
+          end
+        end
+      end
+    end
+  '';
+
   # `dv` in a guh pull request buffer opens it side by side in Diffview, where
   # `-` comes back (cipher.pr). guh's own d-keys are dd, dz and dl.
   autoGroups.cipher_guh.clear = true;

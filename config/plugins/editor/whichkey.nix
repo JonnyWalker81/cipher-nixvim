@@ -28,6 +28,16 @@ in
         ];
       };
 
+      # which-key waits for the key after a prefix, but never after a single
+      # lowercase letter other than g and z. So in guh's buffers `c`, then
+      # `R` after 'timeoutlen', ran the change operator and flash's `R`
+      # instead of guh's cR, cC, cM, cc, cr and cv. This trigger only binds
+      # where some normal mapping starts with `c`: nowhere but guh's buffers.
+      triggers = [
+        { __unkeyed-1 = "<auto>"; mode = "nxso"; }
+        { __unkeyed-1 = "c"; mode = "n"; }
+      ];
+
       spec = [
         (group "<leader><tab>" "tabs")
         (group "<leader>c" "code")
