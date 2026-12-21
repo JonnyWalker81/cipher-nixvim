@@ -136,6 +136,7 @@ in
   keymaps = [
     (map "n" "<leader>gu" "<cmd>Guh<cr>" { desc = "GitHub: Repo or Notifications (Guh)"; })
     (map "n" "<leader>gU" "<cmd>Guh .<cr>" { desc = "GitHub: Open Target at Cursor (Guh)"; })
+    (map "n" "<leader>gq" (fn ''require("cipher.pr").close_guh()'') { desc = "Close All Guh Buffers"; })
     # Beside <leader>gvd and <leader>gvD, which open the pick in Diffview.
     (map "n" "<leader>gvg" (fn ''require("cipher.pr").guh()'') { desc = "Review Pull Request (Guh)"; })
     (map "n" "<leader>gvG" (fn ''require("cipher.pr").guh({ state = "all" })'') {

@@ -460,6 +460,29 @@ function M.release(buf)
 end
 
 
+-- `<leader>gq`: closes guh, which has no quit of its own, by wiping every
+-- guh:// buffer. Refuses while a comment, review or merge buffer is open, as
+-- wiping one would throw its text away: post it (ZZ) or drop it (ZQ) first.
+local drafts = { comment = true, review = true, merge = true }
+
+function M.close_guh()
+  local bufs = {}
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    local name = vim.api.nvim_buf_get_name(buf)
+    if name:match("^guh://") then
+      if drafts[name:match("/(%a+)/%d+$") or ""] then
+        vim.api.nvim_set_current_buf(buf)
+        return Snacks.notify.warn("Post it (ZZ) or drop it (ZQ) first", { title = "Guh" })
+      end
+      table.insert(bufs, buf)
+    end
+  end
+  for _, buf in ipairs(bufs) do
+    pcall(vim.api.nvim_buf_delete, buf, { force = true })
+  end
+  Snacks.notify.info(("Closed %d guh buffer%s"):format(#bufs, #bufs == 1 and "" or "s"), { title = "Guh" })
+end
+
 -- guh's `dd` opens the diff (prdiff/) with its comments (prcomments/) in a
 -- window beside it, and leaves the other open once one goes, as `-` takes
 -- either up to the pull request or the repo. Closes the other once `buf`, one
