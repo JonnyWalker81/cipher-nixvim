@@ -131,6 +131,19 @@ in
       group = "cipher_guh";
       callback.__raw = ''function(e) require("cipher.pr").close_pair(e.buf) end'';
     }
+    # guh's `c:` runs `gh pr edit` in a terminal in a new tab but leaves it in
+    # Normal mode, where its menu never sees the keys (space is the leader).
+    {
+      event = "TermOpen";
+      group = "cipher_guh";
+      callback.__raw = ''
+        function(e)
+          if (vim.b[e.buf].guh or {}).feat == "edit" then
+            vim.cmd.startinsert()
+          end
+        end
+      '';
+    }
   ];
 
   keymaps = [
