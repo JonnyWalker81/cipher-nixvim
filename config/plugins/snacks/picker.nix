@@ -1,4 +1,4 @@
-{ keymap, ... }:
+{ keymap, lib, ... }:
 let
   inherit (keymap) map fn;
 
@@ -13,6 +13,34 @@ let
     fn ''Snacks.picker.pick("${source}", { cwd = vim.bo.buftype == "" and vim.fn.expand("%:p:h") or nil })'';
   picker = source: fn "Snacks.picker.${source}()";
   pickerWith = source: opts: fn "Snacks.picker.${source}(${opts})";
+
+  # Every file of the project, gitignored and hidden ones too, but for folders
+  # that tools fill with thousands of files. dist and build stay in.
+  pickAll = fn ''Snacks.picker.files({ cwd = ${root}, hidden = true, ignored = true, exclude = ${lib.nixvim.toLuaObject generated} })'';
+  generated = [
+    "node_modules"
+    "bower_components"
+    ".pnpm-store"
+    ".next"
+    ".turbo"
+    ".cache"
+    ".direnv"
+    ".venv"
+    "venv"
+    "__pycache__"
+    ".mypy_cache"
+    ".pytest_cache"
+    ".ruff_cache"
+    "target"
+    ".zig-cache"
+    "zig-cache"
+    ".stack-work"
+    "dist-newstyle"
+    "_build"
+    ".gradle"
+    ".terraform"
+    ".DS_Store"
+  ];
 
   lazyvim = [
     (map "n" "<leader>," (picker "buffers") { desc = "Buffers"; })
@@ -78,7 +106,7 @@ let
   own = [
     # FFF (editor/fff.nix) took <leader><space>, <leader>/,
     # <leader>sg, <leader>sw and <leader>sd; the snacks file and grep pickers moved here.
-    (map "n" "<leader>F" (pick "files") { desc = "Find Files (snacks, Root Dir)"; })
+    (map "n" "<leader>F" pickAll { desc = "Find All Files (with ignored, Root Dir)"; })
     (map "n" "<leader>G" (pick "grep") { desc = "Grep (snacks, Root Dir)"; })
     # Most recently entered first, without the current buffer, so the highlighted
     # entry is the previous buffer and Enter switches back (lua/cipher/buffers.lua).

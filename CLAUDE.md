@@ -79,6 +79,7 @@ The user's own tools sit on keys that LazyVim leaves free:
 | diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq`. `<leader>gvd` and `<leader>gvD` pick a GitHub pull request and open it in Diffview. Inside Diffview, `<C-n>` and `<C-p>` cycle its windows |
 | Snacks undo picker | `<leader>su` |
 | Find files from the current file's directory | `<leader>fd` |
+| Find all files, gitignored and hidden ones too, without `node_modules` and the like | `<leader>F`. The folders left out are in `generated` in `config/plugins/snacks/picker.nix` |
 | Grep from the current file's directory | `<leader>sd`, in place of LazyVim's diagnostics picker |
 | Diagnostics picker | `<leader>xd`. `<leader>sD` still lists the buffer's diagnostics |
 

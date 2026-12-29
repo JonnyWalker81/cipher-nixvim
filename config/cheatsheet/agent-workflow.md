@@ -62,7 +62,7 @@ Open this sheet:  <leader>h   or   :Cheatsheet          Close:  q
   <leader>/, <leader>sg         live grep (FFF, cwd)
   <leader>sd                    grep the current file's directory
   <leader>sw                    grep word under cursor / selection
-  <leader>F                     find files (snacks, project root)
+  <leader>F                     find all files, gitignored too (project root)
   <leader>G                     grep (snacks, project root)
   In snacks pickers: Alt+i toggles git-ignored files.
   FFF query filters:  dir/   *.lua   !test/   git:modified
