@@ -22,7 +22,8 @@ let
   '';
 in
 {
-  # The agent review workflow (Rex, neorex, rex-relay, Diffview, FFF,
+  # The agent review workflow (Rex, neorex, rex-relay, DiffBandit,
+  # FFF,
   # multicursor) on one page: <leader>h or :Cheatsheet.
   extraFiles."cheatsheet/agent-workflow.md".source = ./agent-workflow.md;
 

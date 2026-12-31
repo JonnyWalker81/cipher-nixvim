@@ -27,7 +27,7 @@ in
   };
 
   # LazyVim's octo extra puts these on <leader>gp and <leader>gP, which hold
-  # the Snacks GitHub pickers here. The <leader>gv group is in diffview.nix.
+  # the Snacks GitHub pickers here. The <leader>gv group is in diffbandit.nix.
   keymaps = [
     (map "n" "<leader>gvp" "<cmd>Octo pr list<cr>" { desc = "Review Pull Request (Octo)"; })
     (map "n" "<leader>gvP" "<cmd>Octo pr search<cr>" { desc = "Search Pull Requests (Octo)"; })

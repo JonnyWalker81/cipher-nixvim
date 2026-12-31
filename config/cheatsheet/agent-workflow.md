@@ -6,15 +6,15 @@ Open this sheet:  <leader>h   or   :Cheatsheet          Close:  q
 
   1. Ask the agent (Claude Code in another Rex pane) for a change.
   2. Its edits reload in open buffers by themselves (autoread).
-  3. <leader>gvv   review all uncommitted changes in Diffview
-  4. Alt+l         go to the RIGHT side of the diff (the file on disk);
-                   in plain Neovim (not neorex) use Ctrl+w l
+  3. <leader>gvv   review all uncommitted changes in DiffBandit
+  4. Enter         go from the file list to the diff (Ctrl+n / Ctrl+p
+                   cycle: file list, old side, new side)
   5. <leader>rc    comment on the line / selection, as many as you like
   6. <leader>rS    send every comment to the agent and submit
   7. Agent edits again: <leader>gvr refreshes the diff. Back to 3.
 
-  Comment on the right side only: the left (old) side has a diffview://
-  path the agent can't use. For a removed line, comment next to it.
+  Either side takes comments: use the left (old) side for removed lines.
+  In neorex the review opens in a tab of its own, which closes with it.
 
 ## Rex panes  (Alt = pane keys; Ctrl+h/j/k/l are free for programs)
 
@@ -45,15 +45,24 @@ Open this sheet:  <leader>h   or   :Cheatsheet          Close:  q
   It sends to the agent in the same Rex tab, else the only one in the
   session, else it asks. Comments live in memory until sent.
 
-## Diffview  (prefix <leader>gv)
+## DiffBandit  (prefix <leader>gv)
 
   <leader>gvv   uncommitted changes          q / <leader>gvq   close
-  <leader>gvb   branch vs base (origin/HEAD...HEAD)
-  <leader>gvf   history of this file (selection: of those lines)
-  <leader>gvF   history of the repo
+  <leader>gvb   branch vs base, with what is not committed yet
+  <leader>gvf   history of this file         <leader>gvF  of the repo
   <leader>gvd   review a pull request        <leader>gvD  any state
   <leader>gvr   refresh (also happens when Neovim regains focus)
-  In the file list: j / k open the next / previous file's diff.
+
+  ]c [c   next / previous change       ]f [f   next / previous file
+  -       stage or unstage it          <<  >>  take the other side
+  C       file list                    gf      open the file in a tab
+  gn      comment (as <leader>rc)      gN      suggest replacement code
+  T       every comment so far         g?      all the keys
+  In the file list: j / k preview each file, cc writes a commit message.
+  In a pull request: Enter comments on GitHub, - goes back to guh.
+
+  In a shell: diffbandit, diffbandit --staged, diffbandit pr 12,
+  or git diffbandit. git diff itself still uses difftastic.
 
 ## Find and grep  (FFF; snacks versions on F / G)
 

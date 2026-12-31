@@ -10,6 +10,7 @@ let
     "lualine"
     "treesitter"
     "pr"
+    "diffbandit"
     "neorex"
     "find_file"
     "buffers"

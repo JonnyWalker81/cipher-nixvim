@@ -40,7 +40,7 @@ A file has no effect unless a chain of imports from `config/default.nix` reaches
 
 ## The `cipher.*` Lua modules
 
-Each module ports the LazyVim file named in its first line, except `cipher.pr` and `cipher.neorex`, which are the user's own. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
+Each module ports the LazyVim file named in its first line, except `cipher.pr`, `cipher.diffbandit` and `cipher.neorex`, which are the user's own. `config/cipher.nix` lists the modules and ships each one through `extraFiles`.
 
 | Module | Holds | Called from |
 |---|---|---|
@@ -52,8 +52,9 @@ Each module ports the LazyVim file named in its first line, except `cipher.pr` a
 | `cipher.cmp` | `map` builds the `<Tab>` chain from named actions. Supermaven registers `ai_accept` when it loads | `config/plugins/completion/blink.nix`, `config/plugins/ai/supermaven.nix` |
 | `cipher.lualine` | `root_dir` and `pretty_path` statusline components | `config/plugins/ui/lualine.nix` |
 | `cipher.treesitter` | Buffer-local move keys for nvim-treesitter-textobjects | `config/plugins/treesitter/treesitter-textobjects.nix` |
-| `cipher.pr` | `pick` opens the Snacks pull request picker. `diffview` fetches the chosen pull request and opens Diffview on it against its base branch | `config/plugins/git/diffview.nix` |
-| `cipher.neorex` | `relay` points rex-relay at an open pane when neorex's launch pane has closed, and turns Diffview's `diffview://` buffer names into work-tree paths. `diffview` keeps neorex's panes to Diffview's own windows while it is open and removes them when it closes, and puts the file panel on the left | `config/plugins/ai/rex-relay.nix`, `config/plugins/git/diffview.nix` |
+| `cipher.pr` | `pick` opens the Snacks pull request picker. `open` fetches the chosen pull request and opens DiffBandit on it against its base branch. `attach` adds guh's keys and comments to that DiffBandit | `config/plugins/git/diffbandit.nix`, `config/plugins/git/guh.nix`, `cipher.diffbandit` |
+| `cipher.diffbandit` | `open` and `log_file` open reviews, `refresh` rereads the changes, `relay` has rex-relay's keys work on DiffBandit's own comments during a review, `neogit` stands in for Neogit's Diffview module | `config/plugins/git/diffbandit.nix`, `config/plugins/git/neogit.nix`, `config/plugins/ai/rex-relay.nix`, `config/autocmd.nix` |
+| `cipher.neorex` | `relay` points rex-relay at an open pane when neorex's launch pane has closed, and turns DiffBandit's buffer names into work-tree paths. `review` opens a review in a plain Neovim in a new Rex tab, because neorex would make a pane of each of DiffBandit's windows | `config/plugins/ai/rex-relay.nix`, `cipher.diffbandit`, `cipher.pr` |
 
 ## Key scheme
 
@@ -74,9 +75,9 @@ The user's own tools sit on keys that LazyVim leaves free:
 | oil | `-` |
 | neogit | `<leader>gg`, in place of LazyVim's Lazygit |
 | Lazygit | `<leader>gz` at the project root, `<leader>gG` at the cwd |
-| guh | `<leader>gu` opens the repo's page (or your notifications), `<leader>gU` opens the PR, issue, commit or URL under the cursor. `<leader>gvg` and `<leader>gvG` pick a GitHub pull request and open it in guh. `g?` lists its keys inside `guh://` buffers. `dv` there opens the pull request in Diffview, where `-` returns to guh and Enter (on a line or a selection) comments on it through guh, and guh's comments show as diagnostics (author and date first; `]d`, `<C-w>d`); in other Diffviews those keys keep their meaning |
+| guh | `<leader>gu` opens the repo's page (or your notifications), `<leader>gU` opens the PR, issue, commit or URL under the cursor. `<leader>gvg` and `<leader>gvG` pick a GitHub pull request and open it in guh. `g?` lists its keys inside `guh://` buffers. `dv` there opens the pull request in DiffBandit, where `-` returns to guh and Enter (on a line or a selection) comments on it through guh, and guh's comments show as diagnostics (author and date first; `]d`, `<C-w>d`) |
 | octo | `<leader>gvp`, `<leader>gvP`, in the `<leader>gv` review group. LazyVim's octo extra uses `<leader>gp` and `<leader>gP`, which hold the Snacks GitHub pickers |
-| diffview | `<leader>gvb`, `<leader>gvv`, `<leader>gvf`, `<leader>gvF`, `<leader>gvq`. `<leader>gvd` and `<leader>gvD` pick a GitHub pull request and open it in Diffview. Inside Diffview, `<C-n>` and `<C-p>` cycle its windows |
+| DiffBandit | `<leader>gvv` uncommitted changes, `<leader>gvb` branch, `<leader>gvf` and `<leader>gvF` history, `<leader>gvr` refresh, `<leader>gvq` close. `<leader>gvd` and `<leader>gvD` pick a GitHub pull request. Inside, `-` stages (its default, `<Space>`, is the leader), `<C-n>` and `<C-p>` cycle the file list and the two sides, and `g?` lists the rest |
 | Snacks undo picker | `<leader>su` |
 | Find files from the current file's directory | `<leader>fd` |
 | Find all files, gitignored and hidden ones too, without `node_modules` and the like | `<leader>F`. The folders left out are in `generated` in `config/plugins/snacks/picker.nix` |

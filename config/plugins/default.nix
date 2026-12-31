@@ -26,7 +26,7 @@
     ./ui/colorizer.nix
 
     ./git/blame.nix
-    ./git/diffview.nix
+    ./git/diffbandit.nix
     ./git/gitsigns.nix
     ./git/octo.nix
     ./git/guh.nix

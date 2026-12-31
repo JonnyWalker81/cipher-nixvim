@@ -26,6 +26,20 @@
       flake = false;
     };
 
+    # Not in the nixpkgs that nixos-config pins; built in
+    # config/plugins/git/diffbandit.nix.
+    diffbandit-nvim = {
+      url = "github:CoreyKaylor/diffbandit.nvim";
+      flake = false;
+    };
+
+    # Its command-line twin and native diff library; built in pkgs/diffbandit.
+    # Update both together: the library's ABI version has to suit the plugin.
+    diffbandit = {
+      url = "github:CoreyKaylor/diffbandit";
+      flake = false;
+    };
+
   };
 
   outputs =
@@ -98,6 +112,8 @@
         packages = {
           # Lets you run `nix run .` to start nixvim
           default = nvim;
+          # The diffbandit command, which nixos-config installs.
+          diffbandit = pkgs.callPackage ./pkgs/diffbandit { src = inputs.diffbandit; };
         };
       }
     );
