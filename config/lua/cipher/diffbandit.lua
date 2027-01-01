@@ -221,7 +221,36 @@ function M.map(session, mode, lhs, rhs, desc, panel)
   end
 end
 
+-- j and k: the next and the previous change, and past the last one, pressed
+-- twice, the next file. A change that goes on below the window is scrolled
+-- through first, as a new file is all one change. With a count they move by
+-- lines, as the arrow keys do.
+local function change(session, key)
+  if vim.v.count > 0 then
+    return vim.cmd.normal({ vim.v.count .. key, bang = true })
+  end
+  if key == "k" then
+    return session:goto_prev_chunk()
+  end
+  local index = api.nvim_get_current_win() == session.left_win and "left_index" or "right_index"
+  local line, at, last = api.nvim_win_get_cursor(0)[1], nil, nil
+  for _, meta in ipairs(session.view and session.view.line_meta or {}) do
+    if meta[index] == line then
+      at = meta.chunk
+    end
+    if at and meta.chunk == at and meta[index] then
+      last = meta[index]
+    end
+  end
+  if last and last > vim.fn.line("w$") then
+    return vim.cmd.normal({ vim.keycode("<C-d>"), bang = true })
+  end
+  session:goto_next_chunk()
+end
+
 local function keys(session)
+  M.map(session, "n", "j", function() change(session, "j") end, "Next change (with a count, lines down)")
+  M.map(session, "n", "k", function() change(session, "k") end, "Previous change (with a count, lines up)")
   M.map(session, "n", "<C-n>", function() move(1, true) end, "Next window", true)
   M.map(session, "n", "<C-p>", function() move(-1, true) end, "Previous window", true)
   M.map(session, "n", "<A-l>", function() move(1) end, "Window to the right", true)

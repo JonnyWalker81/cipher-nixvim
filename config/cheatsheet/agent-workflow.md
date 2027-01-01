@@ -53,7 +53,9 @@ Open this sheet:  <leader>h   or   :Cheatsheet          Close:  q
   <leader>gvd   review a pull request        <leader>gvD  any state
   <leader>gvr   refresh (also happens when Neovim regains focus)
 
-  Enter        from the file list into the diff, then j / k to move
+  Enter        from the file list into the diff
+  j k          next / previous change, then the next file; 5j, the arrow
+               keys and <C-d> <C-u> move by lines
   alt+h alt+l  between the file list, the old side and the new side,
                on the same line       <C-n> <C-p>  the same, going round
   <Tab>        hide the unchanged lines, or show them again
