@@ -109,24 +109,104 @@ function M.refresh(quiet)
   end
 end
 
--- <C-n> and <C-p>: the file list, the left side, the right side, and round.
-local function cycle(step)
+-- The file list, the left side and the right side, those that are open, and
+-- which of them is current (0: another window, such as the commit message).
+local function windows(s)
+  local all = {
+    { "files", s.panel and s.panel.nav_win },
+    { "left", s.left_win },
+    { "right", s.right_win },
+  }
+  local open = vim.tbl_filter(function(w)
+    return w[2] and api.nvim_win_is_valid(w[2])
+  end, all)
+  for i, w in ipairs(open) do
+    if w[2] == api.nvim_get_current_win() then
+      return open, i
+    end
+  end
+  return open, 0
+end
+
+-- Goes `step` windows along; past the ends, round if `wrap`, else nowhere.
+local function move(step, wrap)
   local s = M.session()
   if not s then
     return
   end
-  local wins = vim.tbl_filter(function(win)
-    return win and api.nvim_win_is_valid(win)
-  end, { s.panel and s.panel.nav_win or -1, s.left_win or -1, s.right_win or -1 })
-  local at = 0
-  for i, win in ipairs(wins) do
-    if win == api.nvim_get_current_win() then
-      at = i
+  local wins, at = windows(s)
+  local to = at + step
+  if wrap and #wins > 0 then
+    to = (to - 1) % #wins + 1
+  end
+  if wins[to] then
+    api.nvim_set_current_win(wins[to][2])
+  end
+end
+
+-- Changing sides keeps the line, as Diffview does: DiffBandit scrolls the two
+-- together, but each keeps its own cursor. Not after a jump to a change, which
+-- has placed both.
+local function follow_line(s)
+  local wins, at = windows(s)
+  local side, win = unpack(wins[at] or {})
+  if side ~= "left" and side ~= "right" then
+    return
+  end
+  local from = s.cipher_left_at
+  if from and from.side ~= side and api.nvim_win_is_valid(from.win) and s.view then
+    local line = api.nvim_win_get_cursor(from.win)[1]
+    if line == from.line then
+      local row = require("diffbandit.diff.view").counterpart_row(s.view.line_meta or {}, from.side, line)
+      local last = api.nvim_buf_line_count(api.nvim_win_get_buf(win))
+      api.nvim_win_set_cursor(win, { math.min(row, last), api.nvim_win_get_cursor(win)[2] })
     end
   end
-  if #wins > 0 then
-    api.nvim_set_current_win(wins[(at - 1 + step) % #wins + 1])
+  s.cipher_left_at = nil
+end
+
+-- Rex's alt+h and alt+l move between panes, and a review is a single pane. So
+-- the title says which window is current, and Rex (users/rex/init.lua in
+-- nixos-config) passes on the keys that stay inside the review.
+local title
+local function name_window()
+  local s = M.session()
+  if s and s.kind == "diff" then
+    title = title or { vim.o.title, vim.o.titlestring }
+    local wins, at = windows(s)
+    vim.o.titlestring = "DiffBandit: " .. (wins[at] and wins[at][1] or "files")
+    vim.o.title = true
+  elseif title then
+    vim.o.title, vim.o.titlestring = unpack(title)
+    title = nil
   end
+end
+
+local function track_windows(group)
+  api.nvim_create_autocmd("WinLeave", {
+    group = group,
+    callback = function()
+      local s = M.session()
+      local wins, at = windows(s or {})
+      local side, win = unpack(wins[at] or {})
+      if side == "left" or side == "right" then
+        s.cipher_left_at = { side = side, win = win, line = api.nvim_win_get_cursor(win)[1] }
+      end
+    end,
+  })
+  api.nvim_create_autocmd("WinEnter", {
+    group = group,
+    callback = function()
+      local s = M.session()
+      if s then
+        follow_line(s)
+      end
+    end,
+  })
+  api.nvim_create_autocmd({ "WinEnter", "TabEnter", "TabClosed" }, {
+    group = group,
+    callback = vim.schedule_wrap(name_window),
+  })
 end
 
 -- Sets a key in the diff's two sides, and in its file list if `panel`. The
@@ -142,8 +222,10 @@ function M.map(session, mode, lhs, rhs, desc, panel)
 end
 
 local function keys(session)
-  M.map(session, "n", "<C-n>", function() cycle(1) end, "Next window", true)
-  M.map(session, "n", "<C-p>", function() cycle(-1) end, "Previous window", true)
+  M.map(session, "n", "<C-n>", function() move(1, true) end, "Next window", true)
+  M.map(session, "n", "<C-p>", function() move(-1, true) end, "Previous window", true)
+  M.map(session, "n", "<A-l>", function() move(1) end, "Window to the right", true)
+  M.map(session, "n", "<A-h>", function() move(-1) end, "Window to the left", true)
   require("cipher.pr").keys(session)
 end
 
@@ -183,6 +265,7 @@ function M.setup(opts)
   require("diffbandit.state").set_config(opts)
   fixed_widths()
   local group = api.nvim_create_augroup("cipher_diffbandit", {})
+  track_windows(group)
   api.nvim_create_autocmd("User", {
     group = group,
     pattern = "DiffBanditSessionOpen",
@@ -199,6 +282,7 @@ function M.setup(opts)
         keys(s)
       end
       keys(s)
+      name_window()
       require("cipher.pr").show_comments(s.tabpage)
     end),
   })
@@ -206,6 +290,10 @@ function M.setup(opts)
     group = group,
     pattern = "DiffBanditFileChanged",
     callback = vim.schedule_wrap(function(e)
+      local s = M.session(e.data.tabpage)
+      if s then
+        s.cipher_left_at = nil
+      end
       require("cipher.pr").show_comments(e.data.tabpage)
     end),
   })

@@ -22,6 +22,13 @@ in
     (pkgs.vimUtils.buildVimPlugin {
       name = "diffbandit.nvim";
       src = inputs.diffbandit-nvim;
+      # The native fold functions are given the changes without their line
+      # numbers and miss most folds. Use the Lua ones below them instead.
+      postPatch = ''
+        substituteInPlace lua/diffbandit/diff/fold.lua \
+          --replace-fail "if n and n.compute_fold_pairs then" "if false then" \
+          --replace-fail "if n and n.compute_fold_triples then" "if false then"
+      '';
       # A script for the pager, which exits when loaded as a module.
       nvimSkipModules = [ "diffbandit.pager.cli" ];
     })
@@ -35,8 +42,10 @@ in
   # Stage with `-`: the default <Space> would hide every <leader> key in the
   # diff and the file list.
   # Leave [d and ]d to the diagnostics, which show a pull request's comments.
+  # <Tab> folds what has not changed and unfolds it again, as in Neogit.
   extraConfigLua = ''
     require("cipher.diffbandit").setup({
+      ui = { fold = { toggle_key = "<Tab>" } },
       actions = { keys = { toggle_stage = "-" } },
       navigation = { document_keys = { top = false, bottom = false } },
       git = { panel = { keys = { toggle_stage = "-" } } },
