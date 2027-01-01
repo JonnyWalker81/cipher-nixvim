@@ -15,7 +15,12 @@ rustPlatform.buildRustPackage {
   inherit src;
 
   cargoLock.lockFile = ./Cargo.lock;
-  postPatch = "ln -s ${./Cargo.lock} Cargo.lock";
+  # A test writes a fake gh script, and Linux builds have no /usr/bin/env.
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+    substituteInPlace crates/diffbandit-tui/src/app.rs \
+      --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
+  '';
 
   nativeBuildInputs = [ installShellFiles ];
   nativeCheckInputs = [ git ];
